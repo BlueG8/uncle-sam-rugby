@@ -1,0 +1,1177 @@
+{
+  "meta": {
+    "brand": "Uncle Sam Rugby",
+    "domain": "unclesamrugby.com",
+    "tagline": "Trip planning for USA and Canadian rugby fans heading to Australia in October–November 2027.",
+    "last_verified": "2026-11-29",
+    "timezone_note": "ET and PT were converted from the official local kickoff times using the IANA time-zone database. In October 2027, ET is UTC−4 (EDT) and PT is UTC−7, before North American clocks change in November.",
+    "site_url_default": "https://unclesamrugby.com",
+    "contact": "TBD",
+    "host": "GitHub Pages (free) until a custom domain is set up"
+  },
+  "tournament": {
+    "dates": "October 1 – November 13, 2027",
+    "start_iso": "2027-10-01T18:45:00+08:00",
+    "host_cities": 7,
+    "stadiums": 8,
+    "teams": 24,
+    "matches": 52,
+    "sources": [
+      "wr_one_year",
+      "ticket_faq"
+    ]
+  },
+  "sources": {
+    "wr_one_year": {
+      "title": "World Rugby: More than half of tickets secured as Australia marks one year to go (Sep 30, 2026)",
+      "url": "https://www.world.rugby/news/1048131/more-than-half-of-tickets-secured-as-australia-marks-one-year-to-go-before-mens-rugby-world-cup-2027"
+    },
+    "schedule": {
+      "title": "Official match schedule, all local kickoff times (official hospitality and travel provider; re-checked Nov 29, 2026)",
+      "url": "https://experiences.rugbyworldcup.com/rwc2027/about-rwc-experiences/match-schedule"
+    },
+    "rc_schedule": {
+      "title": "Rugby Canada: Canada's match schedule confirmed (Feb 2, 2026)",
+      "url": "https://rugby.ca/en/news/2026/02/canada-s-pool-phase-match-schedule-confirmed-for-men-s-rugby-world-cup-2027"
+    },
+    "planet": {
+      "title": "Planet Rugby: fixtures, dates, kickoff times and venues (Feb 3, 2026)",
+      "url": "https://www.planetrugby.com/news/rugby-world-cup-2027-fixtures-dates-kick-off-times-and-venues-confirmed"
+    },
+    "rc_qual": {
+      "title": "Rugby Canada: Canada qualifies (Sep 2025)",
+      "url": "https://rugby.ca/en/news/2025/09/canada-s-men-s-rugby-team-qualifies-for-the-men-s-rugby-world-cup-2027"
+    },
+    "wr_usa": {
+      "title": "World Rugby media advisory: USA qualification",
+      "url": "https://www.world.rugby/media-zone/advisory/1015583"
+    },
+    "ticket_faq": {
+      "title": "Official ticketing guide: purchasing tickets (Sep 18, 2026)",
+      "url": "https://www.rugbyworldcup.com/en/news/1046885/purchasing-tickets-for-mens-rugby-world-cup-2027-visa-sale"
+    },
+    "packages": {
+      "title": "Official ticket + hotel travel packages",
+      "url": "https://experiences.rugbyworldcup.com/rwc2027/travel-packages"
+    },
+    "agents": {
+      "title": "List of official travel agents",
+      "url": "https://experiences.rugbyworldcup.com/rwc2027/official-travel-agents"
+    },
+    "southern": {
+      "title": "Southern World Vacations: official travel agent packages",
+      "url": "https://www.southernworld.com/events/mens-rugby-world-cup-2027/"
+    },
+    "eta": {
+      "title": "Australian Department of Home Affairs: Electronic Travel Authority (subclass 601)",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601"
+    },
+    "eta_help": {
+      "title": "Australian Department of Home Affairs: ETA information (help text)",
+      "url": "https://immi.homeaffairs.gov.au/help-text/eta/pages/en/information.aspx"
+    },
+    "gc": {
+      "title": "Government of Canada: Travel advice and advisories, Australia",
+      "url": "https://travel.gc.ca/destinations/australia"
+    },
+    "state": {
+      "title": "U.S. Department of State: Australia country information",
+      "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Australia.html"
+    },
+    "qantas": {
+      "title": "Qantas: international flight routes (US site)",
+      "url": "https://www.qantas.com/en-us/where-we-fly/international-flight-routes"
+    },
+    "qantas_aa": {
+      "title": "Qantas: American Airlines partnership routes",
+      "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/american-airlines"
+    },
+    "ac_mel": {
+      "title": "Air Canada: flights from Vancouver to Melbourne",
+      "url": "https://www.aircanada.com/en-ca/flights-from-vancouver-to-melbourne"
+    },
+    "ac_bne": {
+      "title": "Air Canada: flights to Brisbane",
+      "url": "https://www.aircanada.com/en-ca/flights-to-brisbane"
+    },
+    "ta_brisbane": {
+      "title": "Tourism Australia: Brisbane",
+      "url": "https://www.australia.com/en/places/brisbane-and-surrounds.html"
+    },
+    "ta_adelaide": {
+      "title": "Tourism Australia: Adelaide",
+      "url": "https://www.australia.com/en/places/adelaide-and-surrounds.html"
+    },
+    "ta_townsville": {
+      "title": "Tourism Australia: Townsville",
+      "url": "https://www.australia.com/en/places/townsville-and-surrounds.html"
+    },
+    "ta_melbourne": {
+      "title": "Tourism Australia: Melbourne",
+      "url": "https://www.australia.com/en/places/melbourne-and-surrounds.html"
+    },
+    "ta_perth": {
+      "title": "Tourism Australia: Perth",
+      "url": "https://www.australia.com/en/places/perth-and-surrounds.html"
+    },
+    "ap_brisbane": {
+      "title": "Brisbane Airport (official site)",
+      "url": "https://www.bne.com.au/"
+    },
+    "ap_adelaide": {
+      "title": "Adelaide Airport (official site)",
+      "url": "https://www.adelaideairport.com.au/"
+    },
+    "ap_townsville": {
+      "title": "Townsville Airport (official site)",
+      "url": "https://www.townsvilleairport.com.au/"
+    },
+    "ap_melbourne": {
+      "title": "Melbourne Airport (official site)",
+      "url": "https://www.melbourneairport.com.au/"
+    },
+    "ap_perth": {
+      "title": "Perth Airport (official site)",
+      "url": "https://www.perthairport.com.au/"
+    },
+    "wtw": {
+      "title": "Official tournament site: Where to watch (broadcasters by territory)",
+      "url": "https://www.rugbyworldcup.com/2027/en/where-to-watch"
+    },
+    "cbs_deal": {
+      "title": "World Rugby: rights agreement with CBS Sports / Paramount+ (May 22, 2025)",
+      "url": "https://www.world.rugby/news/1000200/world-rugby-announces-landmark-rights-agreement-with-cbs-sports-making-paramount-the-home-of-world-rugby-in-the-us-through-to-2029"
+    },
+    "format": {
+      "title": "Official tournament site: The new draw format explained (best third-placed teams)",
+      "url": "https://www.rugbyworldcup.com/2027/en/news/1019814/the-new-mens-rugby-world-cup-draw-format-explained"
+    },
+    "format_wr": {
+      "title": "World Rugby media advisory: draw, format, pools and dates",
+      "url": "https://www.world.rugby/media-zone/advisory/1017765"
+    },
+    "hosp": {
+      "title": "Official hospitality and travel provider: hospitality packages, 'from' prices by match",
+      "url": "https://experiences.rugbyworldcup.com/rwc2027/hospitality-packages"
+    },
+    "tix_refund": {
+      "title": "Official ticketing help centre: refunds and the official resale service",
+      "url": "https://tms-rwcmensaus27.zendesk.com/hc/en-gb/articles/32775477090322-I-have-changed-my-mind-can-I-get-a-refund-on-my-match-tickets-purchased"
+    },
+    "bom_syd": {
+      "title": "Bureau of Meteorology: climate statistics, Sydney (Observatory Hill) 066062",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_066062.shtml"
+    },
+    "bom_bne": {
+      "title": "Bureau of Meteorology: climate statistics, Brisbane 040913",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_040913.shtml"
+    },
+    "bom_mel": {
+      "title": "Bureau of Meteorology: climate statistics, Melbourne (Olympic Park) 086338",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_086338.shtml"
+    },
+    "bom_per": {
+      "title": "Bureau of Meteorology: climate statistics, Perth Metro 009225",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_009225.shtml"
+    },
+    "bom_adl": {
+      "title": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town) 023090",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090.shtml"
+    },
+    "bom_tsv": {
+      "title": "Bureau of Meteorology: climate statistics, Townsville Aero 032040",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_032040.shtml"
+    },
+    "telstra_3g": {
+      "title": "Telstra: 3G network closure and device compatibility",
+      "url": "https://www.telstra.com.au/support/mobiles-devices/3g-closure"
+    },
+    "rhca": {
+      "title": "Services Australia: when reciprocal health care agreements apply and you visit Australia",
+      "url": "https://www.servicesaustralia.gov.au/when-reciprocal-health-care-agreements-apply-and-you-visit-australia?context=22481"
+    },
+    "gc_ins": {
+      "title": "Government of Canada: trip interruption and travel health insurance",
+      "url": "https://travel.gc.ca/travelling/documents/travel-insurance"
+    },
+    "abf": {
+      "title": "Australian Border Force: Can you bring it in?",
+      "url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in"
+    },
+    "ta_sydney": {
+      "title": "Tourism Australia: Sydney",
+      "url": "https://www.australia.com/en/places/sydney-and-surrounds.html"
+    },
+    "ap_sydney": {
+      "title": "Sydney Airport (official site)",
+      "url": "https://www.sydneyairport.com.au/"
+    }
+  },
+  "matches": [
+    {
+      "team": "Canada",
+      "pool": "C",
+      "opponent": "Argentina",
+      "fixture": "Argentina v Canada",
+      "date_local": "2027-10-04",
+      "day_local": "Mon, Oct 4, 2027",
+      "kickoff_local": "18:45",
+      "tz_local": "AEST",
+      "city": "brisbane",
+      "venue": "Brisbane Stadium",
+      "et": "Mon, Oct 4, 4:45 a.m. ET",
+      "pt": "Mon, Oct 4, 1:45 a.m. PT",
+      "status": "confirmed",
+      "note": "",
+      "sources": [
+        "schedule",
+        "rc_schedule",
+        "planet"
+      ],
+      "hospitality_from": "Individual hospitality: not listed on Nov 29, 2026 (TBD). Private spaces from AUD $13,200"
+    },
+    {
+      "team": "Canada",
+      "pool": "C",
+      "opponent": "Fiji",
+      "fixture": "Fiji v Canada",
+      "date_local": "2027-10-10",
+      "day_local": "Sun, Oct 10, 2027",
+      "kickoff_local": "12:15",
+      "tz_local": "ACDT",
+      "city": "adelaide",
+      "venue": "Adelaide Oval",
+      "et": "Sat, Oct 9, 9:45 p.m. ET",
+      "pt": "Sat, Oct 9, 6:45 p.m. PT",
+      "status": "confirmed",
+      "note": "Rugby Canada's announcement gives 9:15 p.m. ET / 6:15 p.m. PT. Our conversion (Adelaide on daylight time, UTC+10:30) gives 9:45 p.m. ET, which matches Planet Rugby's 02:45 BST. Check the home time again before you set an alarm.",
+      "sources": [
+        "schedule",
+        "rc_schedule",
+        "planet"
+      ],
+      "hospitality_from": "Hospitality from AUD $450; private spaces from AUD $12,400"
+    },
+    {
+      "team": "Canada",
+      "pool": "C",
+      "opponent": "Spain",
+      "fixture": "Spain v Canada",
+      "date_local": "2027-10-16",
+      "day_local": "Sat, Oct 16, 2027",
+      "kickoff_local": "20:15",
+      "tz_local": "AEST",
+      "city": "townsville",
+      "venue": "North Queensland Stadium",
+      "et": "Sat, Oct 16, 6:15 a.m. ET",
+      "pt": "Sat, Oct 16, 3:15 a.m. PT",
+      "status": "confirmed",
+      "note": "",
+      "sources": [
+        "schedule",
+        "rc_schedule",
+        "planet"
+      ],
+      "hospitality_from": "Hospitality from AUD $1,000; private spaces from AUD $14,950"
+    },
+    {
+      "team": "USA",
+      "pool": "E",
+      "opponent": "France",
+      "fixture": "France v USA",
+      "date_local": "2027-10-02",
+      "day_local": "Sat, Oct 2, 2027",
+      "kickoff_local": "17:45",
+      "tz_local": "AEST",
+      "city": "melbourne",
+      "venue": "Docklands Stadium",
+      "et": "Sat, Oct 2, 3:45 a.m. ET",
+      "pt": "Sat, Oct 2, 12:45 a.m. PT",
+      "status": "confirmed",
+      "note": "",
+      "sources": [
+        "schedule",
+        "planet"
+      ],
+      "hospitality_from": "Packages from AUD $500; private spaces from AUD $22,200"
+    },
+    {
+      "team": "USA",
+      "pool": "E",
+      "opponent": "Samoa",
+      "fixture": "USA v Samoa",
+      "date_local": "2027-10-09",
+      "day_local": "Sat, Oct 9, 2027",
+      "kickoff_local": "12:15",
+      "tz_local": "AWST",
+      "city": "perth",
+      "venue": "Perth Stadium",
+      "et": "Sat, Oct 9, 12:15 a.m. ET",
+      "pt": "Fri, Oct 8, 9:15 p.m. PT",
+      "status": "confirmed",
+      "note": "",
+      "sources": [
+        "schedule",
+        "planet"
+      ],
+      "hospitality_from": "Hospitality from AUD $1,000; private spaces from AUD $8,800"
+    },
+    {
+      "team": "USA",
+      "pool": "E",
+      "opponent": "Japan",
+      "fixture": "Japan v USA",
+      "date_local": "2027-10-15",
+      "day_local": "Fri, Oct 15, 2027",
+      "kickoff_local": "20:00",
+      "tz_local": "ACDT",
+      "city": "adelaide",
+      "venue": "Adelaide Oval",
+      "et": "Fri, Oct 15, 5:30 a.m. ET",
+      "pt": "Fri, Oct 15, 2:30 a.m. PT",
+      "status": "confirmed",
+      "note": "",
+      "sources": [
+        "schedule",
+        "planet"
+      ],
+      "hospitality_from": "Hospitality from AUD $500; private spaces from AUD $12,400"
+    }
+  ],
+  "knockout_paths": [
+    {
+      "slot": "Round of 16 (1): 2nd Pool C v 2nd Pool F",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "14:15",
+      "venue": "Sydney Football Stadium, Sydney",
+      "applies_to": "Canada if 2nd in Pool C"
+    },
+    {
+      "slot": "Round of 16 (2): 1st Pool A v 3rd Pool C/E/F",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "15:45",
+      "venue": "Brisbane Stadium, Brisbane",
+      "applies_to": "Canada if one of the best four 3rd-placed teams (a Pool C third always plays the Pool A winner); USA possible as a Pool E third"
+    },
+    {
+      "slot": "Round of 16 (3): 1st Pool E v 2nd Pool D",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "19:15",
+      "venue": "Docklands Stadium, Melbourne",
+      "applies_to": "USA if 1st in Pool E"
+    },
+    {
+      "slot": "Round of 16 (4): 1st Pool B v 3rd Pool D/E/F",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "18:45",
+      "venue": "Perth Stadium, Perth",
+      "applies_to": "USA possible as a Pool E third"
+    },
+    {
+      "slot": "Round of 16 (5): 1st Pool C v 3rd Pool A/E/F",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "14:15",
+      "venue": "Sydney Football Stadium, Sydney",
+      "applies_to": "Canada if 1st in Pool C; USA possible as a Pool E third"
+    },
+    {
+      "slot": "Round of 16 (6): 1st Pool D v 3rd Pool B/E/F",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "16:45",
+      "venue": "Docklands Stadium, Melbourne",
+      "applies_to": "USA possible as a Pool E third"
+    },
+    {
+      "slot": "Round of 16 (7): 2nd Pool A v 2nd Pool E",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "18:15",
+      "venue": "Brisbane Stadium, Brisbane",
+      "applies_to": "USA if 2nd in Pool E"
+    }
+  ],
+  "knockout_note": "The top two in each of the six pools plus the four best third-placed teams reach the Round of 16. Third-placed teams are ranked across all pools on competition points, then points difference, points scored and tries scored; if still level, the World Rugby Men's Ranking of Oct 18, 2027 decides. A Pool C third (Canada) always plays the Pool A winner; a Pool E third (USA) learns its opponent from the official permutations table once the other qualifiers are known. Note: an older World Rugby advisory lists 'try difference' as the third tie-breaker; the newer explainer says points scored then tries scored. Treat the tie-breaker order as TBD until the tournament rules are published. Finals: bronze final Fri, Nov 12, 2027, 19:45 local; final Sat, Nov 13, 2027, 20:00 local, Stadium Australia, Sydney.",
+  "ticket_phases": [
+    {
+      "phase": "Presale",
+      "when": "Feb 18 – Mar 4, 2026 (opened 12:00 AEDT Feb 18; that was Feb 17, 8:00 p.m. ET)",
+      "status": "closed",
+      "sources": [
+        "rc_schedule"
+      ]
+    },
+    {
+      "phase": "Application Phase",
+      "when": "TBD: dates not verified on this site",
+      "status": "closed",
+      "sources": [
+        "ticket_faq"
+      ]
+    },
+    {
+      "phase": "Visa Priority Sale",
+      "when": "Sep 28 – Sep 30, 2026, 12:00 p.m. AEST (02:00 UTC) both days. Eligible Visa card required.",
+      "status": "closed",
+      "sources": [
+        "ticket_faq"
+      ]
+    },
+    {
+      "phase": "Remaining tickets on general sale",
+      "when": "From Thu, Oct 1, 2026, 12:00 p.m. AEST (Sep 30, 10:00 p.m. ET / 7:00 p.m. PT). No newer public sale phase announced as of Nov 29, 2026 (TBD).",
+      "status": "open",
+      "sources": [
+        "ticket_faq",
+        "wr_one_year"
+      ]
+    },
+    {
+      "phase": "Official resale service (official ticketing website only)",
+      "when": "'Closer to the tournament'. Date TBD.",
+      "status": "upcoming",
+      "sources": [
+        "tix_refund"
+      ]
+    }
+  ],
+  "ticket_facts": [
+    {
+      "text": "Adult tickets start from AUD $40 and child tickets from AUD $20.",
+      "sources": [
+        "ticket_faq",
+        "wr_one_year"
+      ]
+    },
+    {
+      "text": "There are no booking or handling fees, but your bank may charge a foreign-transaction fee.",
+      "sources": [
+        "ticket_faq"
+      ]
+    },
+    {
+      "text": "Buy only from the official ticketing website, the official hospitality and travel provider, or a listed official travel agent. Tickets from unauthorised sources are invalid and entry will be denied.",
+      "sources": [
+        "ticket_faq"
+      ]
+    },
+    {
+      "text": "You need an activated ticketing account at tickets.rugbyworldcup.com, and you must be 18 or older to buy.",
+      "sources": [
+        "ticket_faq"
+      ]
+    },
+    {
+      "text": "To sit together, buy all tickets in one order from one account. Tickets bought in separate accounts won't be seated together.",
+      "sources": [
+        "ticket_faq"
+      ]
+    },
+    {
+      "text": "More than 1.3 million tickets had been secured by fans from 164 countries as of Sep 30, 2026.",
+      "sources": [
+        "wr_one_year"
+      ]
+    },
+    {
+      "text": "Match tickets are not refundable. The official ticketing help centre says an official resale service on the official ticketing website will be available closer to the tournament.",
+      "sources": [
+        "tix_refund"
+      ]
+    },
+    {
+      "text": "Ticket-inclusive hospitality and ticket + hotel packages are on sale for every match, including the final, through the official hospitality and travel provider.",
+      "sources": [
+        "hosp"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "match": "France v USA",
+      "city": "Melbourne",
+      "dates": "Oct 1–4, 2027 (3 nights)",
+      "from_price": "From AUD $1,767 pp twin share",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Argentina v Canada",
+      "city": "Brisbane",
+      "dates": "Oct 2–5, 2027 (3 nights)",
+      "from_price": "From AUD $1,762 pp twin share",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "USA v Samoa",
+      "city": "Perth",
+      "dates": "Oct 7–10, 2027 (3 nights)",
+      "from_price": "From AUD $2,506 pp twin share; AUD $4,378 single",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Fiji v Canada",
+      "city": "Adelaide",
+      "dates": "Oct 8–11, 2027 (3 nights)",
+      "from_price": "From AUD $1,884 pp twin share",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Japan v USA",
+      "city": "Adelaide",
+      "dates": "Oct 13–16, 2027 (3 nights)",
+      "from_price": "From AUD $2,000 pp twin share",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Spain v Canada",
+      "city": "Townsville",
+      "dates": "Oct 14–17, 2027 (3 nights)",
+      "from_price": "From AUD $1,573 pp twin share",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    }
+  ],
+  "packages_note": "Prices as listed on Southern World's page, re-checked Nov 29, 2026 (unchanged since Oct 16, 2026). AUD, adult rates only; pool packages include one Category 2 ticket, hotel, breakfast and airport transfers. Flights are not included. Prices change, so check with the seller. Official hospitality 'from' prices for Canada and USA matches are shown on each city section and the budget page.",
+  "flights": {
+    "intro": "No fares are shown here. Prices change daily and we don't publish numbers we can't verify. These are routings only, from airline route pages checked on Oct 16, 2026 (Qantas pages re-checked Nov 29, 2026; Air Canada pages not re-checked, TBD). Schedules for October 2027 may not be on sale yet, so treat every route as TBD for your dates until the airline shows it.",
+    "origins": [
+      {
+        "name": "Vancouver (YVR)",
+        "points": [
+          {
+            "text": "Qantas lists Vancouver – Sydney among its North American routes.",
+            "sources": [
+              "qantas"
+            ]
+          },
+          {
+            "text": "Air Canada sells Vancouver – Brisbane and Vancouver – Melbourne. Whether these are nonstop, and how often they fly in October 2027, is TBD.",
+            "sources": [
+              "ac_bne",
+              "ac_mel"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Toronto (YYZ)",
+        "points": [
+          {
+            "text": "None of the route pages we checked list a YYZ – Australia nonstop. Plan on one connection: via Vancouver on a Canadian carrier, or via a US gateway (Los Angeles, San Francisco or Dallas–Fort Worth). The best connection for your dates is TBD.",
+            "sources": [
+              "qantas",
+              "ac_bne"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Los Angeles (LAX)",
+        "points": [
+          {
+            "text": "Qantas lists Los Angeles – Sydney, Los Angeles – Melbourne and Los Angeles – Brisbane. A seasonal Las Vegas – Sydney service is listed for Dec 29, 2026 – Mar 12, 2027 only.",
+            "sources": [
+              "qantas"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "San Francisco (SFO)",
+        "points": [
+          {
+            "text": "Qantas lists San Francisco – Sydney. Other carriers on this route are TBD (not verified).",
+            "sources": [
+              "qantas"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dallas–Fort Worth (DFW)",
+        "points": [
+          {
+            "text": "Qantas lists Dallas Fort Worth – Sydney and Dallas Fort Worth – Melbourne.",
+            "sources": [
+              "qantas"
+            ]
+          },
+          {
+            "text": "American Airlines Dallas/Fort Worth – Brisbane is listed as seasonal (Oct 27, 2026 – Mar 25, 2027). Service in October 2027 is TBD.",
+            "sources": [
+              "qantas_aa"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "New York (JFK) and Honolulu (HNL)",
+        "points": [
+          {
+            "text": "Qantas lists New York (JFK) – Sydney via Auckland, and Honolulu – Sydney. A nonstop JFK – Sydney ('Project Sunrise') is listed from mid-2028, so not for this tournament.",
+            "sources": [
+              "qantas"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Other US hubs (Chicago, Houston, Atlanta, etc.)",
+        "points": [
+          {
+            "text": "TBD. Not verified yet. Most will connect through a West Coast or Texas gateway; check the airline for your dates.",
+            "sources": []
+          }
+        ]
+      }
+    ],
+    "domestic": "Connections inside Australia to Townsville, Adelaide and Perth: TBD (not verified yet). Fans following Canada play in Brisbane, Adelaide and Townsville. Fans following the USA play in Melbourne, Perth and Adelaide."
+  },
+  "cities": [
+    {
+      "id": "brisbane",
+      "name": "Brisbane",
+      "local_name": "Meeanjin",
+      "state": "Queensland",
+      "tz": "AEST (UTC+10, no daylight saving)",
+      "venue": "Brisbane Stadium",
+      "airport_src": "ap_brisbane",
+      "tourism_src": "ta_brisbane",
+      "notes": "Also hosts quarter-finals 2 and 3 (Oct 30–31, 2027).",
+      "sources": [
+        "schedule",
+        "ticket_faq"
+      ]
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide",
+      "local_name": "Tarntanya",
+      "state": "South Australia",
+      "tz": "ACDT (UTC+10:30) during the tournament",
+      "venue": "Adelaide Oval",
+      "airport_src": "ap_adelaide",
+      "tourism_src": "ta_adelaide",
+      "notes": "The only host city where both Canada and the USA play.",
+      "sources": [
+        "schedule",
+        "ticket_faq"
+      ]
+    },
+    {
+      "id": "townsville",
+      "name": "Townsville",
+      "local_name": "Gurambilbarra",
+      "state": "Queensland",
+      "tz": "AEST (UTC+10, no daylight saving)",
+      "venue": "North Queensland Stadium",
+      "airport_src": "ap_townsville",
+      "tourism_src": "ta_townsville",
+      "notes": "The schedule notes later kickoffs in warmer cities such as Townsville and Brisbane.",
+      "sources": [
+        "schedule",
+        "rc_schedule"
+      ]
+    },
+    {
+      "id": "melbourne",
+      "name": "Melbourne",
+      "local_name": "Narrm",
+      "state": "Victoria",
+      "tz": "AEST (UTC+10) on Oct 2; daylight saving (AEDT, UTC+11) starts Oct 3, 2027",
+      "venue": "Docklands Stadium",
+      "airport_src": "ap_melbourne",
+      "tourism_src": "ta_melbourne",
+      "notes": "Also hosts a Round of 16 match that could involve the USA (Oct 23 or 24).",
+      "sources": [
+        "schedule",
+        "ticket_faq"
+      ]
+    },
+    {
+      "id": "perth",
+      "name": "Perth",
+      "local_name": "Boorloo",
+      "state": "Western Australia",
+      "tz": "AWST (UTC+8, no daylight saving)",
+      "venue": "Perth Stadium",
+      "airport_src": "ap_perth",
+      "tourism_src": "ta_perth",
+      "notes": "Hosts the tournament's opening match on Oct 1, 2027.",
+      "sources": [
+        "schedule",
+        "wr_one_year"
+      ]
+    }
+  ],
+  "entry": [
+    {
+      "text": "Canadian and US citizens visiting for tourism need a visa or an Electronic Travel Authority (ETA, subclass 601) before travelling.",
+      "sources": [
+        "gc",
+        "state",
+        "eta"
+      ]
+    },
+    {
+      "text": "Apply through the official Australian ETA app (free to download from the Apple App Store or Google Play). Canadian and US passports are eligible for the app.",
+      "sources": [
+        "eta_help"
+      ]
+    },
+    {
+      "text": "There is a service charge of AUD 20 to use the ETA app, and no other charge for an ETA.",
+      "sources": [
+        "eta"
+      ]
+    },
+    {
+      "text": "You can stay up to 3 months on each visit. The ETA allows multiple entries for 12 months from the date it's granted, or until your passport expires if that's sooner.",
+      "sources": [
+        "eta",
+        "eta_help"
+      ]
+    },
+    {
+      "text": "Home Affairs says most applicants get a result immediately, and suggests you don't make travel arrangements until your ETA is granted.",
+      "sources": [
+        "eta"
+      ]
+    },
+    {
+      "text": "Travel on the same passport you used for your ETA application.",
+      "sources": [
+        "gc"
+      ]
+    },
+    {
+      "text": "Australia has strict biosecurity rules: many foods, plant materials and animal products can't be brought in.",
+      "sources": [
+        "state"
+      ]
+    }
+  ],
+  "watch": {
+    "status": "Confirmed",
+    "items": [
+      {
+        "text": "USA: CBS / Paramount+. World Rugby's agreement says Paramount+ will stream every match live, with selected matches on CBS and CBS Sports Network.",
+        "sources": [
+          "wtw",
+          "cbs_deal"
+        ]
+      },
+      {
+        "text": "Canada: TSN.",
+        "sources": [
+          "wtw"
+        ]
+      }
+    ],
+    "text": "Subscription prices change; check the broadcaster. We'll add watch parties and rugby bars as clubs confirm them. Know one? Join the newsletter and reply to the first email."
+  },
+  "knockout_schedule": [
+    {
+      "slot": "R16 (1)",
+      "pairing": "2nd Pool C v 2nd Pool F",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "14:15",
+      "tz_local": "AEDT",
+      "venue": "Sydney Football Stadium, Sydney",
+      "et": "Fri, Oct 22, 11:15 p.m. ET",
+      "pt": "Fri, Oct 22, 8:15 p.m. PT",
+      "applies_to": "Canada if 2nd in Pool C",
+      "winner_to": "QF2 (Brisbane)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (2)",
+      "pairing": "1st Pool A v 3rd Pool C/E/F",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "15:45",
+      "tz_local": "AEST",
+      "venue": "Brisbane Stadium, Brisbane",
+      "et": "Sat, Oct 23, 1:45 a.m. ET",
+      "pt": "Fri, Oct 22, 10:45 p.m. PT",
+      "applies_to": "Canada if one of the best four 3rd-placed teams (a Pool C third always plays the Pool A winner); USA possible as a Pool E third",
+      "winner_to": "QF1 (Sydney)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (3)",
+      "pairing": "1st Pool E v 2nd Pool D",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "19:15",
+      "tz_local": "AEDT",
+      "venue": "Docklands Stadium, Melbourne",
+      "et": "Sat, Oct 23, 4:15 a.m. ET",
+      "pt": "Sat, Oct 23, 1:15 a.m. PT",
+      "applies_to": "USA if 1st in Pool E",
+      "winner_to": "QF2 (Brisbane)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (4)",
+      "pairing": "1st Pool B v 3rd Pool D/E/F",
+      "day_local": "Sat, Oct 23, 2027",
+      "kickoff_local": "18:45",
+      "tz_local": "AWST",
+      "venue": "Perth Stadium, Perth",
+      "et": "Sat, Oct 23, 6:45 a.m. ET",
+      "pt": "Sat, Oct 23, 3:45 a.m. PT",
+      "applies_to": "USA possible as a Pool E third",
+      "winner_to": "QF1 (Sydney)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (5)",
+      "pairing": "1st Pool C v 3rd Pool A/E/F",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "14:15",
+      "tz_local": "AEDT",
+      "venue": "Sydney Football Stadium, Sydney",
+      "et": "Sat, Oct 23, 11:15 p.m. ET",
+      "pt": "Sat, Oct 23, 8:15 p.m. PT",
+      "applies_to": "Canada if 1st in Pool C; USA possible as a Pool E third",
+      "winner_to": "QF3 (Brisbane)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (6)",
+      "pairing": "1st Pool D v 3rd Pool B/E/F",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "16:45",
+      "tz_local": "AEDT",
+      "venue": "Docklands Stadium, Melbourne",
+      "et": "Sun, Oct 24, 1:45 a.m. ET",
+      "pt": "Sat, Oct 23, 10:45 p.m. PT",
+      "applies_to": "USA possible as a Pool E third",
+      "winner_to": "QF3 (Brisbane)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (7)",
+      "pairing": "2nd Pool A v 2nd Pool E",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "18:15",
+      "tz_local": "AEST",
+      "venue": "Brisbane Stadium, Brisbane",
+      "et": "Sun, Oct 24, 4:15 a.m. ET",
+      "pt": "Sun, Oct 24, 1:15 a.m. PT",
+      "applies_to": "USA if 2nd in Pool E",
+      "winner_to": "QF4 (Sydney)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "R16 (8)",
+      "pairing": "1st Pool F v 2nd Pool B",
+      "day_local": "Sun, Oct 24, 2027",
+      "kickoff_local": "18:45",
+      "tz_local": "AWST",
+      "venue": "Perth Stadium, Perth",
+      "et": "Sun, Oct 24, 6:45 a.m. ET",
+      "pt": "Sun, Oct 24, 3:45 a.m. PT",
+      "applies_to": "Neither (no Pool C or E team)",
+      "winner_to": "QF4 (Sydney)",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "QF1",
+      "pairing": "W R16 (2) v W R16 (4)",
+      "day_local": "Sat, Oct 30, 2027",
+      "kickoff_local": "16:45",
+      "tz_local": "AEDT",
+      "venue": "Stadium Australia, Sydney",
+      "et": "Sat, Oct 30, 1:45 a.m. ET",
+      "pt": "Fri, Oct 29, 10:45 p.m. PT",
+      "applies_to": "",
+      "winner_to": "SF1",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "QF2",
+      "pairing": "W R16 (1) v W R16 (3)",
+      "day_local": "Sat, Oct 30, 2027",
+      "kickoff_local": "18:45",
+      "tz_local": "AEST",
+      "venue": "Brisbane Stadium, Brisbane",
+      "et": "Sat, Oct 30, 4:45 a.m. ET",
+      "pt": "Sat, Oct 30, 1:45 a.m. PT",
+      "applies_to": "",
+      "winner_to": "SF1",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "QF3",
+      "pairing": "W R16 (5) v W R16 (6)",
+      "day_local": "Sun, Oct 31, 2027",
+      "kickoff_local": "16:00",
+      "tz_local": "AEST",
+      "venue": "Brisbane Stadium, Brisbane",
+      "et": "Sun, Oct 31, 2:00 a.m. ET",
+      "pt": "Sat, Oct 30, 11:00 p.m. PT",
+      "applies_to": "",
+      "winner_to": "SF2",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "QF4",
+      "pairing": "W R16 (7) v W R16 (8)",
+      "day_local": "Sun, Oct 31, 2027",
+      "kickoff_local": "20:00",
+      "tz_local": "AEDT",
+      "venue": "Stadium Australia, Sydney",
+      "et": "Sun, Oct 31, 5:00 a.m. ET",
+      "pt": "Sun, Oct 31, 2:00 a.m. PT",
+      "applies_to": "",
+      "winner_to": "SF2",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "SF1",
+      "pairing": "W QF1 v W QF2",
+      "day_local": "Fri, Nov 5, 2027",
+      "kickoff_local": "20:00",
+      "tz_local": "AEDT",
+      "venue": "Stadium Australia, Sydney",
+      "et": "Fri, Nov 5, 5:00 a.m. ET",
+      "pt": "Fri, Nov 5, 2:00 a.m. PT",
+      "applies_to": "",
+      "winner_to": "Final",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "SF2",
+      "pairing": "W QF3 v W QF4",
+      "day_local": "Sat, Nov 6, 2027",
+      "kickoff_local": "20:00",
+      "tz_local": "AEDT",
+      "venue": "Stadium Australia, Sydney",
+      "et": "Sat, Nov 6, 5:00 a.m. ET",
+      "pt": "Sat, Nov 6, 2:00 a.m. PT",
+      "applies_to": "",
+      "winner_to": "Final",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "Bronze final",
+      "pairing": "L SF1 v L SF2",
+      "day_local": "Fri, Nov 12, 2027",
+      "kickoff_local": "19:45",
+      "tz_local": "AEDT",
+      "venue": "Stadium Australia, Sydney",
+      "et": "Fri, Nov 12, 3:45 a.m. ET",
+      "pt": "Fri, Nov 12, 12:45 a.m. PT",
+      "applies_to": "",
+      "winner_to": "",
+      "sources": [
+        "schedule"
+      ]
+    },
+    {
+      "slot": "Final",
+      "pairing": "W SF1 v W SF2",
+      "day_local": "Sat, Nov 13, 2027",
+      "kickoff_local": "20:00",
+      "tz_local": "AEDT",
+      "venue": "Stadium Australia, Sydney",
+      "et": "Sat, Nov 13, 4:00 a.m. ET",
+      "pt": "Sat, Nov 13, 1:00 a.m. PT",
+      "applies_to": "",
+      "winner_to": "",
+      "sources": [
+        "schedule"
+      ]
+    }
+  ],
+  "knockout_sources": [
+    "schedule",
+    "format",
+    "format_wr"
+  ],
+  "knockout_packages": [
+    {
+      "match": "Quarter-finals 1 & 4",
+      "city": "Sydney",
+      "dates": "Oct 28 – Nov 1, 2027 (4 nights)",
+      "from_price": "From AUD $5,417 pp twin share (2 matches)",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Quarter-finals 2 & 3",
+      "city": "Brisbane",
+      "dates": "Oct 28 – Nov 1, 2027 (4 nights)",
+      "from_price": "From AUD $5,267 pp twin share (2 matches)",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Semi-finals",
+      "city": "Sydney",
+      "dates": "Nov 3–7, 2027 (4 nights)",
+      "from_price": "From AUD $6,923 pp twin share (2 matches)",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    },
+    {
+      "match": "Bronze final & final",
+      "city": "Sydney",
+      "dates": "Nov 10–14, 2027 (4 nights)",
+      "from_price": "From AUD $7,273 pp twin share (2 matches)",
+      "seller": "Southern World",
+      "sources": [
+        "southern"
+      ]
+    }
+  ],
+  "weather": [
+    {
+      "city": "Sydney",
+      "station": "Sydney (Observatory Hill)",
+      "oct_max": 22.2,
+      "oct_min": 13.6,
+      "oct_rain_mm": 76.7,
+      "oct_rain_days": 7.9,
+      "nov_max": 23.7,
+      "nov_min": 15.7,
+      "src": "bom_syd"
+    },
+    {
+      "city": "Brisbane",
+      "station": "Brisbane",
+      "oct_max": 27.1,
+      "oct_min": 16.6,
+      "oct_rain_mm": 89.9,
+      "oct_rain_days": 7.4,
+      "nov_max": 28.4,
+      "nov_min": 18.9,
+      "src": "bom_bne"
+    },
+    {
+      "city": "Melbourne",
+      "station": "Melbourne (Olympic Park)",
+      "oct_max": 20.6,
+      "oct_min": 11.0,
+      "oct_rain_mm": 68.0,
+      "oct_rain_days": 9.1,
+      "nov_max": 22.1,
+      "nov_min": 12.7,
+      "src": "bom_mel"
+    },
+    {
+      "city": "Perth",
+      "station": "Perth Metro",
+      "oct_max": 23.4,
+      "oct_min": 11.7,
+      "oct_rain_mm": 40.0,
+      "oct_rain_days": 5.9,
+      "nov_max": 26.7,
+      "nov_min": 14.4,
+      "src": "bom_per"
+    },
+    {
+      "city": "Adelaide",
+      "station": "Adelaide (Kent Town)",
+      "oct_max": 22.2,
+      "oct_min": 11.6,
+      "oct_rain_mm": 40.9,
+      "oct_rain_days": 6.3,
+      "nov_max": 25.3,
+      "nov_min": 14.0,
+      "src": "bom_adl"
+    },
+    {
+      "city": "Townsville",
+      "station": "Townsville Aero",
+      "oct_max": 29.6,
+      "oct_min": 20.8,
+      "oct_rain_mm": 23.9,
+      "oct_rain_days": 2.9,
+      "nov_max": 30.9,
+      "nov_min": 23.0,
+      "src": "bom_tsv"
+    }
+  ],
+  "affiliates": {
+    "esim": {
+      "program": "eSIM (e.g. Airalo or Holafly)",
+      "url": "",
+      "status": "not joined"
+    },
+    "insurance": {
+      "program": "Travel insurance (e.g. SafetyWing or World Nomads)",
+      "url": "",
+      "status": "not joined"
+    },
+    "hotels": {
+      "program": "Hotels (e.g. Booking.com or Expedia Group)",
+      "url": "",
+      "status": "not joined"
+    },
+    "tours": {
+      "program": "Tours (e.g. GetYourGuide or Viator)",
+      "url": "",
+      "status": "not joined"
+    },
+    "flights": {
+      "program": "Flight search (e.g. via Travelpayouts)",
+      "url": "",
+      "status": "not joined"
+    },
+    "gear": {
+      "program": "Rugby gear",
+      "url": "",
+      "status": "not joined"
+    }
+  }
+}

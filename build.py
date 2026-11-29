@@ -1,0 +1,434 @@
+#!/usr/bin/env python3
+"""Zero-dependency static site builder. Reads data/site.json, writes dist/.
+Run: python3 build.py   (Cloudflare Pages: build command `python3 build.py`, output dir `dist`)."""
+import json, html, shutil, pathlib, re, os
+
+ROOT = pathlib.Path(__file__).parent
+D = json.loads((ROOT / "data" / "site.json").read_text())
+OUT = ROOT / "dist"
+S = D["sources"]
+M = D["meta"]
+e = html.escape
+
+NAV = [("index.html", "Home"), ("matches.html", "Match tracker"), ("knockouts.html", "If they advance"), ("tickets.html", "Tickets & packages"),
+       ("budget.html", "Trip budget"), ("getting-there.html", "Getting there"), ("cities.html", "Host cities"), ("entry.html", "Entry (ETA)"),
+       ("watch.html", "Watch at home"), ("faq.html", "FAQ")]
+GUIDES = [("sydney.html", "Sydney guide"), ("weather-packing.html", "Weather & packing"), ("phones-esim.html", "Phones & eSIMs"),
+          ("travel-insurance.html", "Travel insurance explained")]
+SITE_URL = os.environ.get("SITE_URL", M.get("site_url_default", "https://unclesamrugby.com")).rstrip("/")
+PAGES = []
+
+class Cites:
+    """Collects sources used on a page and returns numbered superscript links."""
+    def __init__(self): self.order = []
+    def __call__(self, ids):
+        out = []
+        for i in ids:
+            if i not in self.order: self.order.append(i)
+            n = self.order.index(i) + 1
+            out.append(f'<a href="#src-{n}" title="{e(S[i]["title"])}">[{n}]</a>')
+        return f'<sup class="cite">{"".join(out)}</sup>' if out else ' <span class="tbd">TBD</span>'
+    def block(self):
+        if not self.order: return ""
+        items = "".join(f'<li id="src-{n}"><a href="{e(S[i]["url"])}" rel="noopener" target="_blank">{e(S[i]["title"])}</a></li>'
+                        for n, i in enumerate(self.order, 1))
+        return f'<section class="sources"><h2>Sources</h2><p>Checked {e(M["last_verified"])}. Anything we couldn\'t verify is marked <span class="tbd">TBD</span>.</p><ol>{items}</ol></section>'
+
+def tbd(text):
+    return re.sub(r"\bTBD\b", '<span class="tbd">TBD</span>', e(text))
+
+SIGNUP = """<div class="signup" id="signup">
+<!-- KIT EMBED PLACEHOLDER: replace this <form> with the Kit (kit.com) free-plan inline form embed code.
+     Until wired, the form does not submit anywhere. -->
+<form onsubmit="event.preventDefault();this.querySelector('small').textContent='Thanks! Sign-up opens soon. The newsletter isn\\'t connected yet.';">
+<label for="email" style="position:absolute;left:-9999px">Email address</label>
+<input type="email" id="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+<button type="submit">Get the weekly email</button>
+<small>One email a week: fixture changes, ticket-phase alerts, flight and entry updates. Unsubscribe anytime. See our <a href="privacy.html">privacy page</a>.</small>
+</form></div>"""
+
+def page(fname, title, body, cites, desc="", jsonld=None, sitemap=True):
+    if sitemap: PAGES.append(fname)
+    url = SITE_URL + "/" + ("" if fname == "index.html" else fname)
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
+    guides = " · ".join(f'<a href="{h}">{e(t)}</a>' for h, t in GUIDES)
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{e(t)}</a>' for h, t in NAV)
+    doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} | {e(M["brand"])}</title>
+<meta name="description" content="{e(desc or M["tagline"])}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{e(M["brand"])}">
+<meta property="og:title" content="{e(title)} | {e(M["brand"])}"><meta property="og:description" content="{e(desc or M["tagline"])}">
+<meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(SITE_URL)}/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">{ld}</head><body>
+<header class="site"><div class="wrap"><a class="logo" href="index.html">Uncle Sam<span> Rugby</span></a><nav aria-label="Main">{nav}</nav></div></header>
+{body}
+<div class="wrap">{cites.block() if cites else ""}</div>
+<footer class="site"><div class="wrap">
+<p><strong>Guides:</strong> {guides}</p>
+<p>{e(M["brand"])} is an independent fan travel guide. We're not affiliated with, endorsed by or connected to World Rugby, the tournament organisers, any team or any union. Team and tournament names are used only to describe the matches.</p>
+<p>We never sell or link to ticket resale. Some links may be affiliate links: <a href="affiliate-disclosure.html">affiliate disclosure</a> · <a href="privacy.html">privacy</a> · Last checked {e(M["last_verified"])}.</p>
+</div></footer></body></html>"""
+    (OUT / fname).write_text(doc)
+
+def match_rows(c, team=None):
+    rows = ""
+    for m in D["matches"]:
+        if team and m["team"] != team: continue
+        city = next(x for x in D["cities"] if x["id"] == m["city"])
+        note = f'<div class="note">⚠ {e(m["note"])}</div>' if m["note"] else ""
+        rows += (f'<tr><td><strong>{e(m["fixture"])}</strong><br><span class="note">Pool {e(m["pool"])}</span></td>'
+                 f'<td>{e(m["day_local"])}</td><td>{e(m["kickoff_local"])} {e(m["tz_local"])}</td>'
+                 f'<td>{e(m["et"])}<br>{e(m["pt"])}{note}</td>'
+                 f'<td>{e(m["venue"])}<br><a href="cities.html#{city["id"]}">{e(city["name"])}</a></td><td>{c(m["sources"])}</td></tr>')
+    return rows
+
+def build():
+    if OUT.exists(): shutil.rmtree(OUT)
+    OUT.mkdir()
+    for f in (ROOT / "static").iterdir(): shutil.copy(f, OUT / f.name)
+    T = D["tournament"]
+
+    # HOME
+    c = Cites()
+    nxt = sorted(D["matches"], key=lambda m: m["date_local"])
+    cards = "".join(f'<div class="card"><h3>{e(m["fixture"])}</h3><div>{e(m["day_local"])} · {e(m["venue"])}</div><div class="note">{e(m["kickoff_local"])} {e(m["tz_local"])} · {e(m["et"])}</div></div>' for m in nxt)
+    body = f"""<section class="hero"><div class="wrap">
+<div class="countdown" id="cd">Tournament: {e(T["dates"])}</div>
+<h1>Your trip planner for following Canada and the USA to Australia in 2027</h1>
+<p class="lead">Fixtures with home-time kickoffs, official ticket phases, flight routings from YYZ, YVR and US hubs, host-city guides and Australia's ETA. All in one place, with sources on every page, plus one email a week.</p>
+{SIGNUP}</div></section>
+<main><div class="wrap">
+<h2>What's on</h2>
+<p>The 2027 men's World Cup in Australia runs {e(T["dates"])}: {T["teams"]} teams, {T["matches"]} matches, {T["host_cities"]} host cities and {T["stadiums"]} stadiums.{c(T["sources"])} Canada and the USA have both qualified.{c(["rc_qual","wr_usa"])}</p>
+<div class="grid">{cards}</div>
+<p><a href="matches.html">Full match tracker with ET/PT times →</a></p>
+<h2>Plan your trip</h2>
+<div class="grid">
+<div class="card"><h3><a href="tickets.html">Tickets &amp; packages</a></h3>Official sale phases, official ticket + hotel packages, and "from" prices. No resale, ever.</div>
+<div class="card"><h3><a href="getting-there.html">Getting there</a></h3>Routings from Toronto, Vancouver and major US hubs.</div>
+<div class="card"><h3><a href="cities.html">Host cities</a></h3>Brisbane, Adelaide, Townsville, Melbourne and Perth: where Canada and the USA play.</div>
+<div class="card"><h3><a href="entry.html">Entry (ETA)</a></h3>What Canadian and US passport holders need, from official sources.</div>
+</div>
+<div class="callout"><strong>Tickets:</strong> remaining tickets went on general sale on Oct 1, 2026. Buy only through official channels: tickets from unauthorised sources are invalid.{c(["ticket_faq","wr_one_year"])}</div>
+</div></main>
+<script>(function(){{var k=new Date("{T["start_iso"]}"),d=Math.ceil((k-new Date())/864e5);if(d>0)document.getElementById("cd").textContent=d+" days to kickoff · {e(T["dates"])}";}})();</script>"""
+    page("index.html", "Canada & USA fan trip planner for Australia 2027", body, c)
+
+    # MATCHES
+    c = Cites()
+    ko = "".join(f'<tr><td>{e(k["slot"])}</td><td>{e(k["day_local"])}</td><td>{e(k["kickoff_local"])} local</td><td>{e(k["venue"])}</td><td>{e(k["applies_to"])}</td></tr>' for k in D["knockout_paths"])
+    hdr = "<tr><th>Match</th><th>Date (local)</th><th>Kickoff (local)</th><th>Home time (ET / PT)</th><th>Venue</th><th>Src</th></tr>"
+    body = f"""<main><div class="wrap">
+<h1 class="page">Canada &amp; USA match tracker</h1>
+<p class="sub">Pool-stage fixtures, venues and kickoff times. Local kickoffs are official and confirmed.{c(["schedule"])} {e(M["timezone_note"])}</p>
+<h2>🇨🇦 Canada: Pool C</h2>
+<div class="tablewrap"><table>{hdr}{match_rows(c,"Canada")}</table></div>
+<h2>🇺🇸 USA: Pool E</h2>
+<div class="tablewrap"><table>{hdr}{match_rows(c,"USA")}</table></div>
+<h2>If they advance: possible Round of 16 slots</h2>
+<p class="sub">Opponents and which slot each team lands in are <span class="tbd">TBD</span> until the pools finish.{c(["schedule"])}</p>
+<div class="tablewrap"><table><tr><th>Slot</th><th>Date</th><th>Kickoff</th><th>Venue</th><th>Could involve</th></tr>{ko}</table></div>
+<p class="note">{tbd(D["knockout_note"])}{c(["schedule"])}</p>
+<div class="callout">Get fixture or time changes by email: <a href="index.html#signup">join the weekly newsletter</a>.</div>
+</div></main>"""
+    page("matches.html", "Canada & USA match tracker", body, c, "Canada and USA pool fixtures in Australia 2027 with local, ET and PT kickoff times.")
+
+    # TICKETS
+    c = Cites()
+    ph = "".join(f'<tr><td><strong>{e(p["phase"])}</strong></td><td>{tbd(p["when"])}</td><td><span class="flag {p["status"]}">{e(p["status"])}</span></td><td>{c(p["sources"])}</td></tr>' for p in D["ticket_phases"])
+    facts = "".join(f'<li>{e(f["text"])}{c(f["sources"])}</li>' for f in D["ticket_facts"])
+    pk = "".join(f'<tr><td>{e(p["match"])}</td><td>{e(p["city"])}</td><td>{e(p["dates"])}</td><td>{e(p["from_price"])}</td><td>{e(p["seller"])}{c(p["sources"])}</td></tr>' for p in D["packages"])
+    body = f"""<main><div class="wrap">
+<h1 class="page">Tickets &amp; packages</h1>
+<p class="sub">Official channels only. We never sell tickets or link to resale sites.</p>
+<div class="callout">Buy tickets only from the <a href="https://tickets.rugbyworldcup.com" rel="noopener" target="_blank">official ticketing website</a>, the official hospitality and travel provider, or an official travel agent. Tickets from unauthorised sources are invalid, and entry will be denied.{c(["ticket_faq"])}</div>
+<h2>Sale phases</h2>
+<div class="tablewrap"><table><tr><th>Phase</th><th>When</th><th>Status</th><th>Src</th></tr>{ph}</table></div>
+<h2>Key ticket facts</h2><ul class="facts">{facts}</ul>
+<h2>Official ticket + hotel packages</h2>
+<p>Ticket-inclusive packages are sold by the tournament's <a href="{e(S["packages"]["url"])}" rel="noopener" target="_blank">official hospitality and travel provider</a>{c(["packages"])} and by <a href="{e(S["agents"]["url"])}" rel="noopener" target="_blank">appointed official travel agents</a>.{c(["agents"])} On the official agent list, Southern World appears as the agent for the USA. It describes itself as the official "Rest of World" travel agent and has a US sales office.{c(["agents","southern"])}</p>
+<div class="tablewrap"><table><tr><th>Match</th><th>City</th><th>Package dates</th><th>Price</th><th>Seller</th></tr>{pk}</table></div>
+<h2>Knockout-stage packages (official travel agent)</h2>
+<div class="tablewrap"><table><tr><th>Matches</th><th>City</th><th>Package dates</th><th>Price</th><th>Seller</th></tr>{"".join(f'<tr><td>{e(p["match"])}</td><td>{e(p["city"])}</td><td>{e(p["dates"])}</td><td>{e(p["from_price"])}</td><td>{e(p["seller"])}{c(p["sources"])}</td></tr>' for p in D.get("knockout_packages", []))}</table></div>
+<h2>Official hospitality: Canada &amp; USA matches</h2>
+<div class="tablewrap"><table><tr><th>Match</th><th>Official hospitality "from" price</th></tr>{"".join(f'<tr><td>{e(m["fixture"])}</td><td>{tbd(m["hospitality_from"])}{c(["hosp"])}</td></tr>' for m in D["matches"] if m.get("hospitality_from"))}</table></div>
+<p class="note">{e(D["packages_note"])}</p>
+</div></main>"""
+    page("tickets.html", "Tickets & official packages", body, c)
+
+    # GETTING THERE
+    c = Cites()
+    F = D["flights"]
+    blocks = "".join('<div class="card"><h3>' + e(o["name"]) + '</h3><ul>' + "".join(f'<li>{tbd(p["text"])}{c(p["sources"])}</li>' for p in o["points"]) + '</ul></div>' for o in F["origins"])
+    body = f"""<main><div class="wrap">
+<h1 class="page">Getting there</h1>
+<p class="sub">{tbd(F["intro"])}</p>
+<div class="grid">{blocks}</div>
+<h2>Inside Australia</h2><p>{tbd(F["domestic"])}{c(["schedule"])}</p>
+<p class="note">Qantas notes that some international flights remain subject to government and regulatory approval.{c(["qantas"])}</p>
+</div></main>"""
+    page("getting-there.html", "Getting there: flights from Canada & the USA", body, c)
+
+    # CITIES
+    c = Cites()
+    secs = ""
+    for ct in D["cities"]:
+        ms = [m for m in D["matches"] if m["city"] == ct["id"]]
+        ml = "".join(f'<li><strong>{e(m["fixture"])}</strong>: {e(m["day_local"])}, {e(m["kickoff_local"])} {e(m["tz_local"])} ({e(m["et"])})</li>' for m in ms)
+        pk = [p for p in D["packages"] if p["city"] == ct["name"]]
+        pl = "".join(f'<li>{e(p["match"])}: {e(p["from_price"])} ({e(p["seller"])}){c(p["sources"])}</li>' for p in pk)
+        secs += f"""<section class="card" id="{ct["id"]}" style="margin-bottom:16px">
+<h2 style="margin-top:0">{e(ct["name"])} <span class="note">| {e(ct["local_name"])}, {e(ct["state"])}</span></h2>
+<p><strong>Venue:</strong> {e(ct["venue"])}{c(ct["sources"])} · <strong>Time zone:</strong> {e(ct["tz"])}</p>
+<p><strong>Canada / USA matches here:</strong></p><ul>{ml}</ul>
+<p>{e(ct["notes"])}{c(ct["sources"])}</p>
+{f'<p><strong>Official package "from" prices:</strong></p><ul>{pl}</ul>' if pl else ''}
+{"".join(f'<p class="note">Official hospitality, {e(m["fixture"])}: {tbd(m["hospitality_from"])}{c(["hosp"])}</p>' for m in ms if m.get("hospitality_from"))}
+<p><strong>Plan:</strong> <a href="{e(S[ct["tourism_src"]]["url"])}" rel="noopener" target="_blank">Tourism Australia city guide</a>{c([ct["tourism_src"]])} · <a href="{e(S[ct["airport_src"]]["url"])}" rel="noopener" target="_blank">Airport</a>{c([ct["airport_src"]])}</p>
+<p class="note">Where to stay, getting to the stadium, and fan zones: <span class="tbd">TBD</span>.</p>
+</section>"""
+    body = f"""<main><div class="wrap">
+<h1 class="page">Host-city mini guides</h1>
+<p class="sub">The five cities where Canada and the USA play their pool matches.</p>
+{secs}</div></main>"""
+    page("cities.html", "Host-city mini guides", body, c)
+
+    # ENTRY
+    c = Cites()
+    li = "".join(f'<li>{tbd(x["text"])}{c(x["sources"])}</li>' for x in D["entry"])
+    body = f"""<main><div class="wrap">
+<h1 class="page">Entry requirements: Australia's ETA</h1>
+<p class="sub">For Canadian and US passport holders visiting for tourism. Always confirm with the official source before you travel; this page isn't legal or immigration advice.</p>
+<div class="callout"><strong>Official source:</strong> <a href="{e(S["eta"]["url"])}" rel="noopener" target="_blank">Australian Department of Home Affairs: Electronic Travel Authority (subclass 601)</a>{c(["eta"])}</div>
+<ul class="facts">{li}</ul>
+<h2>Government travel advice</h2>
+<ul><li><a href="{e(S["gc"]["url"])}" rel="noopener" target="_blank">Canada: travel.gc.ca, Australia</a>{c(["gc"])}</li>
+<li><a href="{e(S["state"]["url"])}" rel="noopener" target="_blank">USA: travel.state.gov, Australia</a>{c(["state"])}</li></ul>
+</div></main>"""
+    page("entry.html", "Entry requirements (Australian ETA)", body, c)
+
+    # WATCH
+    W = D["watch"]; c = Cites()
+    items = "".join(f'<li>{e(x["text"])}{c(x["sources"])}</li>' for x in W.get("items", []))
+    body = f"""<main><div class="wrap">
+<h1 class="page">Where to watch at home: USA &amp; Canada</h1>
+<p class="sub">Broadcasters for the 2027 men's World Cup in Australia. Status: <span class="flag open">{e(W["status"])}</span></p>
+<ul class="facts">{items}</ul>
+<p>{e(W["text"])}</p>
+<p>Most matches kick off overnight or early morning in North America. See the <a href="matches.html">match tracker</a> and the <a href="knockouts.html">knockout schedule</a> for ET/PT times.</p>
+{SIGNUP}</div></main>"""
+    page("watch.html", "Where to watch in the USA & Canada (TV and streaming)", body, c, "Who shows the 2027 men's World Cup in Australia in the USA (CBS / Paramount+) and Canada (TSN), with ET/PT kickoff times.")
+
+    # AFFILIATE DISCLOSURE
+    body = f"""<main><div class="wrap">
+<h1 class="page">Affiliate disclosure</h1>
+<p>{e(M["brand"])} is a free, independent site. To cover costs, some links on this site and in our newsletter may be <strong>affiliate links</strong>. If you click one and make a purchase or booking, we may earn a commission <strong>at no extra cost to you</strong>.</p>
+<ul><li>Affiliate links are marked where they appear.</li>
+<li>Commissions never change which official sources we cite, and they don't affect fixture, ticket or entry information.</li>
+<li>We never earn money from ticket resale, and we never link to resale sites.</li>
+<li>Any sponsored newsletter placement is labelled "Sponsored".</li></ul>
+<p>Affiliate partners we may use in future include travel booking, eSIM, travel insurance and rugby gear retailers. When active, they'll be listed here: <span class="tbd">TBD</span>.</p>
+<p>Questions: contact address <span class="tbd">TBD</span>.</p>
+</div></main>"""
+    page("affiliate-disclosure.html", "Affiliate disclosure", body, None)
+
+    # PRIVACY
+    body = f"""<main><div class="wrap">
+<h1 class="page">Privacy</h1>
+<p>Last updated {e(M["last_verified"])}. This is a plain-language summary for a draft site; have it reviewed before launch.</p>
+<h2>What we collect</h2>
+<ul><li><strong>Newsletter:</strong> if you sign up, your email address is stored by our email provider, Kit (kit.com), and used only to send the {e(M["brand"])} newsletter. You can unsubscribe with one click from any email.</li>
+<li><strong>Hosting:</strong> the site is served by {e(M.get("host","a static web host"))}. The host may process standard request data (such as IP address) for security and delivery.</li>
+<li><strong>Analytics:</strong> none at launch. If we add privacy-friendly analytics later, we'll update this page.</li>
+<li><strong>Cookies:</strong> this site sets no cookies of its own. Affiliate partners' sites may set cookies after you click through to them.</li></ul>
+<h2>What we don't do</h2><ul><li>We don't sell or rent your email address.</li></ul>
+<h2>Your rights</h2><p>Canadian (PIPEDA) and US readers can ask to access or delete their data. Contact: <span class="tbd">TBD</span>.</p>
+</div></main>"""
+    page("privacy.html", "Privacy", body, None)
+
+    build_extra()
+    print("Built", len(list(OUT.glob("*.html"))), "pages into", OUT)
+
+def aff(key, label):
+    """Affiliate placeholder. Renders a marked link only when site.json affiliates[key].url is filled; otherwise an HTML comment."""
+    a = D.get("affiliates", {}).get(key, {})
+    if a.get("url"):
+        return f'<p class="affiliate"><a href="{e(a["url"])}" rel="sponsored noopener" target="_blank">{e(label)}</a> <span class="note">(affiliate link)</span></p>'
+    return f"<!-- AFFILIATE PLACEHOLDER: {e(key)} ({e(a.get('program',''))}) not joined yet -->"
+
+def faq_items():
+    T = D["tournament"]; ko = {k["slot"]: k for k in D["knockout_schedule"]}
+    return [
+     ("When is the 2027 men's World Cup in Australia?", f"{T['dates']}. {T['teams']} teams, {T['matches']} matches, {T['host_cities']} host cities.", T["sources"]),
+     ("When and where do Canada play?", "; ".join(f"{m['fixture']}: {m['day_local']}, {m['kickoff_local']} {m['tz_local']}, {m['venue']} ({m['et']})" for m in D["matches"] if m["team"] == "Canada") + ".", ["schedule"]),
+     ("When and where do the USA play?", "; ".join(f"{m['fixture']}: {m['day_local']}, {m['kickoff_local']} {m['tz_local']}, {m['venue']} ({m['et']})" for m in D["matches"] if m["team"] == "USA") + ".", ["schedule"]),
+     ("Where can I watch in the USA and Canada?", " ".join(x["text"] for x in D["watch"]["items"]), ["wtw", "cbs_deal"]),
+     ("Are tickets still on sale?", "Remaining tickets went on general sale on Oct 1, 2026 through the official ticketing website. Ticket-inclusive hospitality and ticket + hotel packages are on sale for every match through the official provider. Buy only from official channels.", ["ticket_faq", "hosp"]),
+     ("How much are tickets?", "Adult tickets start from AUD $40 and child tickets from AUD $20, with no booking or handling fees.", ["ticket_faq"]),
+     ("Can I get a refund or resell my tickets?", "Match tickets are not refundable. An official resale service on the official ticketing website will be available closer to the tournament.", ["tix_refund"]),
+     ("Do Americans and Canadians need a visa for Australia?", "For tourism you need a visa or an Electronic Travel Authority (ETA, subclass 601) before travelling. The ETA is applied for in the official Australian ETA app; the app service charge is AUD 20.", ["eta", "gc", "state"]),
+     ("How do the best third-placed teams qualify?", "The top two in each pool and the four best third-placed teams reach the Round of 16. Thirds are ranked on competition points first, then further tie-breakers (exact order TBD until tournament rules are published).", ["format", "format_wr"]),
+     ("When is the final?", f"Sat, Nov 13, 2027, 20:00 local at Stadium Australia, Sydney ({ko['Final']['et']} / {ko['Final']['pt']}). The bronze final is Fri, Nov 12, 2027, 19:45 local.", ["schedule"]),
+     ("What's the weather like in October?", "Bureau of Meteorology long-term averages for October range from a mean maximum of 20.6°C (69°F) in Melbourne to 29.6°C (85°F) in Townsville. See the weather and packing guide.", ["bom_mel", "bom_tsv"]),
+     ("Will my phone work in Australia?", "Australia's 3G networks have closed. Telstra says a device needs 4G Band 28 (700 MHz) and VoLTE including VoLTE emergency calling; phones that can't call emergency services can be blocked from its network.", ["telstra_3g"]),
+     ("Is Uncle Sam Rugby official?", "No. It's an independent fan travel guide, not affiliated with World Rugby, the tournament organisers, any team or any union.", []),
+    ]
+
+def ctof(c): return round(c * 9 / 5 + 32)
+
+def build_extra():
+    T = D["tournament"]
+    # KNOCKOUTS
+    c = Cites()
+    def rows(filter_fn):
+        return "".join(f'<tr><td><strong>{e(k["slot"])}</strong><br><span class="note">{e(k["pairing"])}</span></td><td>{e(k["day_local"])}<br>{e(k["kickoff_local"])} {e(k["tz_local"])}</td><td>{e(k["et"])}<br>{e(k["pt"])}</td><td>{e(k["venue"])}</td><td>{e(k["applies_to"]) or "—"}</td><td>{e(k["winner_to"]) or "—"}{c(k["sources"])}</td></tr>' for k in D["knockout_schedule"] if filter_fn(k))
+    hdr = "<tr><th>Match</th><th>Local</th><th>ET / PT</th><th>Venue</th><th>Canada / USA?</th><th>Winner goes to</th></tr>"
+    body = f"""<main><div class="wrap">
+<h1 class="page">If Canada or the USA advance: knockout travel planner</h1>
+<p class="sub">Where each Round of 16 slot is played, where the winner goes next, and home kickoff times. Opponents are <span class="tbd">TBD</span> until the pools finish on Oct 17, 2027.{c(["schedule"])}</p>
+<div class="callout"><strong>How qualifying works:</strong> {tbd(D["knockout_note"])}{c(D["knockout_sources"])}</div>
+<h2>Round of 16 (Oct 23–24, 2027)</h2>
+<div class="tablewrap"><table>{hdr}{rows(lambda k: k["slot"].startswith("R16"))}</table></div>
+<h2>Quarter-finals to the final</h2>
+<div class="tablewrap"><table>{hdr}{rows(lambda k: not k["slot"].startswith("R16"))}</table></div>
+<h2>What this means for your trip</h2>
+<ul class="facts">
+<li><strong>Canada 1st in Pool C:</strong> R16 (5) in Sydney on Sun, Oct 24; a win goes to QF3 in Brisbane on Sun, Oct 31.{c(["schedule"])}</li>
+<li><strong>Canada 2nd in Pool C:</strong> R16 (1) in Sydney on Sat, Oct 23; a win goes to QF2 in Brisbane on Sat, Oct 30.{c(["schedule"])}</li>
+<li><strong>Canada as a best third:</strong> R16 (2) in Brisbane on Sat, Oct 23 against the Pool A winner; a win goes to QF1 in Sydney on Sat, Oct 30.{c(["schedule","format"])}</li>
+<li><strong>USA 1st in Pool E:</strong> R16 (3) in Melbourne on Sat, Oct 23; a win goes to QF2 in Brisbane on Sat, Oct 30.{c(["schedule"])}</li>
+<li><strong>USA 2nd in Pool E:</strong> R16 (7) in Brisbane on Sun, Oct 24; a win goes to QF4 in Sydney on Sun, Oct 31.{c(["schedule"])}</li>
+<li><strong>USA as a best third:</strong> R16 (2) Brisbane, R16 (4) Perth, R16 (5) Sydney or R16 (6) Melbourne, depending on which other thirds qualify.{c(["schedule","format"])}</li>
+</ul>
+<p>Flexible flights and refundable rooms matter here: the venue for a knockout match is only known about a week ahead. Knockout ticket + hotel packages from the official travel agent are on the <a href="tickets.html">tickets page</a>.</p>
+{aff("hotels", "Search flexible-cancellation hotels")}
+<div class="callout">Get knockout scenarios by email as the pools play out: <a href="index.html#signup">join the weekly newsletter</a>.</div>
+</div></main>"""
+    page("knockouts.html", "If Canada or the USA advance: knockout schedule & travel", body, c, "Round of 16 to final: where Canada and the USA would play if they advance, with ET/PT times and travel tips.")
+
+    # BUDGET
+    c = Cites()
+    pool = sorted(D["packages"], key=lambda p: p["from_price"])
+    body = f"""<main><div class="wrap">
+<h1 class="page">Trip budget guide: what an Australia 2027 trip costs</h1>
+<p class="sub">Only prices we could verify from an official or seller source, with the date checked. Everything else is <span class="tbd">TBD</span>. We don't guess. All prices in Australian dollars (AUD) unless stated; your card may add a foreign-transaction fee.{c(["ticket_faq"])}</p>
+<div class="tablewrap"><table><tr><th>Item</th><th>Verified price</th><th>Notes</th></tr>
+<tr><td>Match ticket</td><td>From AUD $40 adult, AUD $20 child{c(["ticket_faq"])}</td><td>No booking or handling fees. Availability for Canada/USA matches: check the official site.</td></tr>
+<tr><td>Australian ETA</td><td>AUD $20 app service charge{c(["eta"])}</td><td>No other charge for the ETA itself.</td></tr>
+<tr><td>Official hospitality, Canada/USA pool match</td><td>From AUD $450 to AUD $1,000 depending on match{c(["hosp"])}</td><td>See the per-match table on the <a href="tickets.html">tickets page</a>.</td></tr>
+<tr><td>Ticket + 3-night hotel package, Canada/USA pool match</td><td>From AUD $1,573 to AUD $2,506 per person twin share{c(["southern"])}</td><td>Category 2 ticket, hotel, breakfast, airport transfers. Flights not included.</td></tr>
+<tr><td>Knockout ticket + 4-night hotel packages (2 matches)</td><td>From AUD $5,267 (QFs, Brisbane) to AUD $7,273 (bronze final + final, Sydney) per person twin share{c(["southern"])}</td><td>Flights not included.</td></tr>
+<tr><td>Flights from North America</td><td><span class="tbd">TBD</span></td><td>October 2027 fares aren't reliably on sale yet. See <a href="getting-there.html">routes</a>.</td></tr>
+<tr><td>Hotels (if not on a package)</td><td><span class="tbd">TBD</span></td><td>Book refundable where you can.</td></tr>
+<tr><td>Travel insurance</td><td><span class="tbd">TBD</span> (depends on age, trip cost and cover)</td><td>See <a href="travel-insurance.html">insurance explained</a>.</td></tr>
+<tr><td>Phone / eSIM data</td><td><span class="tbd">TBD</span></td><td>See <a href="phones-esim.html">phones &amp; eSIMs</a>.</td></tr>
+</table></div>
+<h2>Ways to keep it down</h2>
+<ul class="facts"><li>Start from the cheapest ticket category and an official package only if the convenience is worth it to you.</li>
+<li>Canada's three pool cities (Brisbane, Adelaide, Townsville) and the USA's (Melbourne, Perth, Adelaide) are far apart. Pick one or two matches rather than all three if budget is tight.</li>
+<li>Buy tickets only from official channels: unofficial tickets are invalid and entry will be denied.{c(["ticket_faq"])}</li></ul>
+{aff("flights", "Compare flights to Australia")}
+{aff("hotels", "Compare hotels in host cities")}
+</div></main>"""
+    page("budget.html", "Australia 2027 trip budget for US & Canadian fans", body, c, "Verified costs for an Australia 2027 rugby trip: tickets from AUD $40, ETA AUD $20, official packages and hospitality prices.")
+
+    # WEATHER & PACKING
+    c = Cites()
+    wr = "".join(f'<tr><td><strong>{e(w["city"])}</strong><br><span class="note">{e(w["station"])}</span></td><td>{w["oct_max"]}°C ({ctof(w["oct_max"])}°F) / {w["oct_min"]}°C ({ctof(w["oct_min"])}°F)</td><td>{w["oct_rain_mm"]} mm, {w["oct_rain_days"]} days</td><td>{w["nov_max"]}°C ({ctof(w["nov_max"])}°F) / {w["nov_min"]}°C ({ctof(w["nov_min"])}°F){c([w["src"]])}</td></tr>' for w in D["weather"])
+    body = f"""<main><div class="wrap">
+<h1 class="page">Australia in October: weather &amp; packing guide</h1>
+<p class="sub">October and November are spring in Australia. Long-term averages from the Bureau of Meteorology, Australia's official weather agency. Averages, not a forecast.</p>
+<div class="tablewrap"><table><tr><th>City (BoM station)</th><th>October mean max / min</th><th>October rain (mean total, days ≥1 mm)</th><th>November mean max / min</th></tr>{wr}</table></div>
+<p class="note">°F values are converted and rounded by us. Station record lengths differ; see each BoM page for the years covered.</p>
+<h2>Packing checklist</h2>
+<ul class="facts">
+<li><strong>Layers:</strong> Melbourne averages a 20.6°C (69°F) high and 11.0°C (52°F) low in October, while Townsville averages 29.6°C (85°F) / 20.8°C (69°F). If you follow your team to several cities, pack for both.{c(["bom_mel","bom_tsv"])}</li>
+<li><strong>Rain jacket:</strong> Melbourne averages about 9 rain days in October, Sydney about 8.{c(["bom_mel","bom_syd"])}</li>
+<li><strong>Sun protection:</strong> hat, sunglasses and sunscreen for daytime kickoffs (several Canada/USA games start at 12:15 local).{c(["schedule"])}</li>
+<li><strong>Power adapter:</strong> Australian sockets differ from North American ones: plug type <span class="tbd">TBD</span> (to be cited).</li>
+<li><strong>Phone:</strong> check it works on Australian 4G before you fly. See <a href="phones-esim.html">phones &amp; eSIMs</a>.</li>
+<li><strong>Food and outdoor gear:</strong> Australia has strict biosecurity rules. Declare food, plant and animal products, and clean boots and camping gear.{c(["abf","state"])}</li>
+<li><strong>Documents:</strong> passport, ETA (linked to that passport), insurance details, ticket app login.{c(["gc","eta"])}</li>
+</ul>
+</div></main>"""
+    page("weather-packing.html", "Australia in October weather & packing list for rugby fans", body, c, "Bureau of Meteorology October averages for Sydney, Brisbane, Melbourne, Perth, Adelaide and Townsville, plus a packing checklist.")
+
+    # PHONES / eSIM
+    c = Cites()
+    body = f"""<main><div class="wrap">
+<h1 class="page">Phones, data &amp; eSIMs in Australia</h1>
+<p class="sub">What US and Canadian visitors need to check before relying on their phone in Australia.</p>
+<ul class="facts">
+<li><strong>Australia's 3G networks have closed.</strong> Telstra says a device needs 4G Band 28 (700 MHz) and Voice over LTE (VoLTE), including VoLTE emergency calling.{c(["telstra_3g"])}</li>
+<li><strong>Some phones get blocked.</strong> From Oct 28, 2024, Telstra is legally required to stop mobile phones that can't call emergency services (including Triple Zero, 000) from using its network. This includes older 3G handsets and some 4G/5G handsets.{c(["telstra_3g"])}</li>
+<li><strong>Before you fly:</strong> update your phone's software and check your exact model supports Band 28 and VoLTE emergency calling. Ask your carrier if unsure.{c(["telstra_3g"])}</li>
+<li><strong>Your options:</strong> your home carrier's international plan, a travel eSIM (data only or data + number), or a local Australian prepaid SIM/eSIM bought on arrival. Prices and coverage vary; compare before you go. Prices: <span class="tbd">TBD</span>.</li>
+<li><strong>The ETA is applied for in an app</strong>, so you need a working smartphone before you travel.{c(["eta_help"])}</li>
+</ul>
+{aff("esim", "Compare travel eSIMs for Australia")}
+</div></main>"""
+    page("phones-esim.html", "Will my phone work in Australia? eSIMs & data for US/Canada visitors", body, c, "Australia's 3G closure, Band 28 and VoLTE requirements, and phone/eSIM options for US and Canadian rugby fans.")
+
+    # INSURANCE
+    c = Cites()
+    body = f"""<main><div class="wrap">
+<h1 class="page">Travel insurance for US &amp; Canadian visitors to Australia, explained</h1>
+<p class="sub">Facts from government sources. This is general information, not insurance, financial or medical advice. Read any policy's terms before you buy.</p>
+<ul class="facts">
+<li><strong>Australia's reciprocal health care agreements don't include the USA or Canada.</strong> Australia has these agreements with 11 countries (Belgium, Finland, Ireland, Italy, Malta, the Netherlands, New Zealand, Norway, Slovenia, Sweden and the UK).{c(["rhca"])}</li>
+<li><strong>Canadians:</strong> the Government of Canada says your provincial or territorial health plan may cover none, or only a small part, of medical costs abroad, including medical evacuation, and will never pay your bills up front. It recommends buying trip interruption and travel health insurance before you leave.{c(["gc_ins"])}</li>
+<li><strong>What Canada says a policy should cover:</strong> medical evacuation, pre-existing conditions (get it in writing) and repatriation.{c(["gc_ins"])}</li>
+<li><strong>Americans:</strong> check the U.S. State Department's Australia page for health and insurance guidance before you travel, and check what your own health plan covers overseas.{c(["state"])}</li>
+<li><strong>Trip cancellation vs interruption:</strong> cancellation covers cancelling before you leave; interruption covers cutting a trip short once you've departed.{c(["gc_ins"])}</li>
+<li><strong>Match tickets are non-refundable</strong>, so check whether a policy covers prepaid event tickets.{c(["tix_refund"])}</li>
+</ul>
+{aff("insurance", "Compare travel insurance")}
+</div></main>"""
+    page("travel-insurance.html", "Travel insurance for Australia 2027: a guide for US & Canadian fans", body, c, "Why US and Canadian visitors to Australia need travel health insurance, from government sources. No reciprocal health agreement covers you.")
+
+    # SYDNEY
+    c = Cites()
+    syd = "".join(f'<li><strong>{e(k["slot"])}</strong> ({e(k["pairing"])}): {e(k["day_local"])}, {e(k["kickoff_local"])} {e(k["tz_local"])}, {e(k["venue"])} ({e(k["et"])}){c(k["sources"])}</li>' for k in D["knockout_schedule"] if "Sydney" in k["venue"])
+    w = next(x for x in D["weather"] if x["city"] == "Sydney")
+    body = f"""<main><div class="wrap">
+<h1 class="page">Sydney guide for Canada &amp; USA fans</h1>
+<p class="sub">Sydney hosts the semi-finals, bronze final and final, plus Round of 16 and quarter-final matches that could involve Canada or the USA.{c(["schedule"])}</p>
+<h2>Knockout matches in Sydney</h2><ul>{syd}</ul>
+<p>Canada plays in Sydney in the Round of 16 if it finishes 1st or 2nd in Pool C; the USA could play there as a best third-placed team. See <a href="knockouts.html">If they advance</a>.{c(["schedule"])}</p>
+<h2>Two stadiums</h2>
+<ul><li><strong>Sydney Football Stadium</strong>: Round of 16 matches on Oct 23 and 24.{c(["schedule"])}</li>
+<li><strong>Stadium Australia</strong>, Sydney Olympic Park: quarter-finals 1 and 4, both semi-finals, bronze final and final.{c(["schedule"])}</li></ul>
+<h2>Time zone and weather</h2>
+<p>Sydney switches to daylight saving (AEDT, UTC+11) on Sun, Oct 3, 2027 (per the IANA time-zone database). October averages a {w["oct_max"]}°C ({ctof(w["oct_max"])}°F) high and {w["oct_min"]}°C ({ctof(w["oct_min"])}°F) low.{c(["bom_syd"])}</p>
+<h2>Official packages</h2>
+<ul>{"".join(f'<li>{e(p["match"])}: {e(p["dates"])}, {e(p["from_price"])} ({e(p["seller"])}){c(p["sources"])}</li>' for p in D["knockout_packages"] if p["city"] == "Sydney")}</ul>
+<p><strong>Plan:</strong> <a href="{e(S["ta_sydney"]["url"])}" rel="noopener" target="_blank">Tourism Australia Sydney guide</a>{c(["ta_sydney"])} · <a href="{e(S["ap_sydney"]["url"])}" rel="noopener" target="_blank">Sydney Airport</a>{c(["ap_sydney"])}</p>
+<p class="note">Where to stay, stadium transport and fan zones: <span class="tbd">TBD</span>.</p>
+{aff("tours", "Things to do in Sydney")}
+</div></main>"""
+    page("sydney.html", "Sydney guide: knockout matches, stadiums & tips for Canada/USA fans", body, c, "Sydney knockout fixtures (Round of 16 to final) with ET/PT times, stadiums, weather and official packages for North American rugby fans.")
+
+    # FAQ with FAQPage schema
+    c = Cites()
+    items = faq_items()
+    qa = "".join(f'<section class="card" style="margin-bottom:12px"><h2 style="margin-top:0;font-size:1.1rem">{e(q)}</h2><p>{e(a)}{c(src) if src else ""}</p></section>' for q, a, src in items)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in items]}
+    body = f"""<main><div class="wrap"><h1 class="page">FAQ: Canada &amp; USA fans going to Australia 2027</h1>{qa}</div></main>"""
+    page("faq.html", "FAQ for US & Canadian fans: Australia 2027", body, c, "Answers for US and Canadian fans: fixtures, TV, tickets, visas (ETA), weather, phones and knockouts.", jsonld=ld)
+
+    # 404
+    body = """<main><div class="wrap"><h1 class="page">Page not found</h1><p>That page doesn't exist (yet). Try the <a href="index.html">home page</a>, the <a href="matches.html">match tracker</a> or the <a href="faq.html">FAQ</a>.</p></div></main>"""
+    page("404.html", "Page not found", body, None, sitemap=False)
+
+    # favicon, sitemap, robots
+    (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#14213d"/><ellipse cx="32" cy="32" rx="22" ry="13" transform="rotate(-35 32 32)" fill="#d62828"/><path d="M22 42 42 22M27 33l4 4M31 29l4 4M35 25l4 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>')
+    urls = "".join(f"<url><loc>{e(SITE_URL + '/' + ('' if f == 'index.html' else f))}</loc><lastmod>{M['last_verified']}</lastmod></url>" for f in PAGES)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    (OUT / ".nojekyll").write_text("")
+
+if __name__ == "__main__":
+    build()
