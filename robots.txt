@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blueg8.github.io/uncle-sam-rugby/sitemap.xml
