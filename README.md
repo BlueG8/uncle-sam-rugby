@@ -1,6 +1,6 @@
 # Uncle Sam Rugby: draft static site
 
-Current free host: **GitHub Pages** — built HTML lives on the `gh-pages` branch of github.com/BlueG8/uncle-sam-rugby. Rebuild with `SITE_URL=https://blueg8.github.io/uncle-sam-rugby python3 build.py` and push `dist/` to `gh-pages`. Caffeine AI Studio (with the domain bought there) or Cloudflare Pages remain options; when a custom domain is live, rebuild with `SITE_URL=https://unclesamrugby.com`.
+Current host: **GitHub Pages** at **https://unclesamrugby.com** — built HTML lives on the `gh-pages` branch of github.com/BlueG8/uncle-sam-rugby. Rebuild with `SITE_URL=https://unclesamrugby.com python3 build.py` and push `dist/` (including the `CNAME` file the build writes) to `gh-pages`. The old `https://blueg8.github.io/uncle-sam-rugby/` URL should keep working as a GitHub Pages project URL.
 
 A trip-planning tracker and weekly newsletter for Canadian and US fans travelling to the 2027 men's World Cup in Australia (Oct 1 – Nov 13, 2027).
 Independent fan site. Do not use tournament trademarks or logos in the brand.

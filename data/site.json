@@ -7,7 +7,7 @@
     "timezone_note": "ET and PT were converted from the official local kickoff times using the IANA time-zone database. In October 2027, ET is UTC−4 (EDT) and PT is UTC−7, before North American clocks change in November.",
     "site_url_default": "https://unclesamrugby.com",
     "contact": "TBD",
-    "host": "GitHub Pages (free) until a custom domain is set up"
+    "host": "GitHub Pages at unclesamrugby.com"
   },
   "tournament": {
     "dates": "October 1 – November 13, 2027",
