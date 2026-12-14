@@ -45,6 +45,17 @@ SIGNUP = """<div class="signup" id="signup">
 <small>One email a week: fixture changes, ticket-phase alerts, flight and entry updates. Unsubscribe anytime. See our <a href="privacy.html">privacy page</a>.</small>
 </form></div>"""
 
+# Added Dec 14, 2026: pages without their own signup form get this block just above the footer.
+SIGNUP_FOOTER = """<div class="wrap"><section class="signup" id="signup" style="margin:24px auto">
+<h2 style="margin-top:0;font-size:1.2rem">Get the weekly email</h2>
+<form action="https://app.kit.com/forms/10258688/subscriptions" method="post">
+<label for="email-footer" style="position:absolute;left:-9999px">Email address</label>
+<input type="email" id="email-footer" name="email_address" placeholder="you@example.com" required autocomplete="email">
+<button type="submit">Get the weekly email</button>
+<small>One email a week: fixture changes, ticket-phase alerts, flight and entry updates. Unsubscribe anytime. See our <a href="privacy.html">privacy page</a>.</small>
+</form></section></div>
+"""
+
 def page(fname, title, body, cites, desc="", jsonld=None, sitemap=True):
     if sitemap: PAGES.append(fname)
     url = SITE_URL + "/" + ("" if fname == "index.html" else fname)
@@ -64,7 +75,7 @@ def page(fname, title, body, cites, desc="", jsonld=None, sitemap=True):
 <header class="site"><div class="wrap"><a class="logo" href="index.html">Uncle Sam<span> Rugby</span></a><nav aria-label="Main">{nav}</nav></div></header>
 {body}
 <div class="wrap">{cites.block() if cites else ""}</div>
-<footer class="site"><div class="wrap">
+{"" if "forms/10258688/subscriptions" in body else SIGNUP_FOOTER}<footer class="site"><div class="wrap">
 <p><strong>Guides:</strong> {guides}</p>
 <p>{e(M["brand"])} is an independent fan travel guide. We're not affiliated with, endorsed by or connected to World Rugby, the tournament organisers, any team or any union. Team and tournament names are used only to describe the matches.</p>
 <p>We never sell or link to ticket resale. Some links may be affiliate links: <a href="affiliate-disclosure.html">affiliate disclosure</a> · <a href="privacy.html">privacy</a> · Last checked {e(M["last_verified"])}.</p>
