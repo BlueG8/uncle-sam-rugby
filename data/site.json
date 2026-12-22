@@ -1143,6 +1143,9 @@
     }
   ],
   "affiliates": {
+    "affiliate_active": false,
+    "disclosure": "Some links on this page are affiliate links. If you book through them, we may earn a commission at no extra cost to you.",
+    "independent_note": "Independent planning links",
     "esim": {
       "program": "eSIM (e.g. Airalo or Holafly)",
       "url": "",
@@ -1156,17 +1159,90 @@
     "hotels": {
       "program": "Hotels (e.g. Booking.com or Expedia Group)",
       "url": "",
-      "status": "not joined"
+      "status": "not joined",
+      "provider": "Booking.com",
+      "cities": {
+        "sydney": {
+          "label": "Hotels in Sydney",
+          "url": "https://www.booking.com/city/au/sydney.html"
+        },
+        "melbourne": {
+          "label": "Hotels in Melbourne",
+          "url": "https://www.booking.com/city/au/melbourne.html"
+        },
+        "brisbane": {
+          "label": "Hotels in Brisbane",
+          "url": "https://www.booking.com/city/au/brisbane.html"
+        },
+        "perth": {
+          "label": "Hotels in Perth",
+          "url": "https://www.booking.com/city/au/perth.html"
+        },
+        "adelaide": {
+          "label": "Hotels in Adelaide",
+          "url": "https://www.booking.com/city/au/adelaide.html"
+        },
+        "townsville": {
+          "label": "Hotels in Townsville",
+          "url": "https://www.booking.com/city/au/townsville.html"
+        }
+      }
     },
     "tours": {
       "program": "Tours (e.g. GetYourGuide or Viator)",
       "url": "",
-      "status": "not joined"
+      "status": "not joined",
+      "provider": "GetYourGuide",
+      "cities": {
+        "sydney": {
+          "label": "Sydney tours and day trips",
+          "url": "https://www.getyourguide.com/sydney-l200/"
+        },
+        "melbourne": {
+          "label": "Melbourne tours and day trips",
+          "url": "https://www.getyourguide.com/melbourne-l202/"
+        },
+        "brisbane": {
+          "label": "Brisbane tours and day trips",
+          "url": "https://www.getyourguide.com/brisbane-l300/"
+        },
+        "perth": {
+          "label": "Perth tours and day trips",
+          "url": "https://www.getyourguide.com/perth-l385/"
+        },
+        "adelaide": {
+          "label": "Adelaide tours and day trips",
+          "url": "https://www.getyourguide.com/adelaide-l203/"
+        },
+        "townsville": {
+          "label": "Townsville tours and day trips",
+          "url": "https://www.getyourguide.com/townsville-l32124/"
+        }
+      }
     },
     "flights": {
       "program": "Flight search (e.g. via Travelpayouts)",
       "url": "",
-      "status": "not joined"
+      "status": "not joined",
+      "provider": "Google Flights",
+      "searches": [
+        {
+          "label": "Search flights to Australia",
+          "url": "https://www.google.com/travel/flights/region/flights-to-australia.html"
+        },
+        {
+          "label": "Flights from the United States to Australia",
+          "url": "https://www.google.com/travel/flights/flights-from-united-states-to-australia.html"
+        },
+        {
+          "label": "Flights from Canada to Australia",
+          "url": "https://www.google.com/travel/flights/flights-from-canada-to-australia.html"
+        },
+        {
+          "label": "Google Flights",
+          "url": "https://www.google.com/travel/flights"
+        }
+      ]
     },
     "gear": {
       "program": "Rugby gear",

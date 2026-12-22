@@ -178,6 +178,7 @@ def build():
 <div class="grid">{blocks}</div>
 <h2>Inside Australia</h2><p>{tbd(F["domestic"])}{c(["schedule"])}</p>
 <p class="note">Qantas notes that some international flights remain subject to government and regulatory approval.{c(["qantas"])}</p>
+{trip_planning_links(include_tours=False, include_hotels=False, include_flights=True)}
 </div></main>"""
     page("getting-there.html", "Getting there: flights from Canada & the USA", body, c)
 
@@ -197,7 +198,8 @@ def build():
 {f'<p><strong>Official package "from" prices:</strong></p><ul>{pl}</ul>' if pl else ''}
 {"".join(f'<p class="note">Official hospitality, {e(m["fixture"])}: {tbd(m["hospitality_from"])}{c(["hosp"])}</p>' for m in ms if m.get("hospitality_from"))}
 <p><strong>Plan:</strong> <a href="{e(S[ct["tourism_src"]]["url"])}" rel="noopener" target="_blank">Tourism Australia city guide</a>{c([ct["tourism_src"]])} · <a href="{e(S[ct["airport_src"]]["url"])}" rel="noopener" target="_blank">Airport</a>{c([ct["airport_src"]])}</p>
-<p class="note">Where to stay, getting to the stadium, and fan zones: <span class="tbd">TBD</span>.</p>
+{trip_planning_links(ct["id"], heading="h3", include_flights=False)}
+<p class="note">Getting to the stadium and fan zones: <span class="tbd">TBD</span>.</p>
 </section>"""
     body = f"""<main><div class="wrap">
 <h1 class="page">Host-city mini guides</h1>
@@ -261,12 +263,67 @@ def build():
     build_extra()
     print("Built", len(list(OUT.glob("*.html"))), "pages into", OUT)
 
+HOST_CITY_ORDER = ("sydney", "melbourne", "brisbane", "perth", "adelaide", "townsville")
+
 def aff(key, label):
     """Affiliate placeholder. Renders a marked link only when site.json affiliates[key].url is filled; otherwise an HTML comment."""
     a = D.get("affiliates", {}).get(key, {})
     if a.get("url"):
-        return f'<p class="affiliate"><a href="{e(a["url"])}" rel="sponsored noopener" target="_blank">{e(label)}</a> <span class="note">(affiliate link)</span></p>'
+        rel = "sponsored noopener" if D.get("affiliates", {}).get("affiliate_active") else "noopener"
+        mark = ' <span class="note">(affiliate link)</span>' if D.get("affiliates", {}).get("affiliate_active") else ""
+        return f'<p class="affiliate"><a href="{e(a["url"])}" rel="{rel}" target="_blank">{e(label)}</a>{mark}</p>'
     return f"<!-- AFFILIATE PLACEHOLDER: {e(key)} ({e(a.get('program',''))}) not joined yet -->"
+
+def _partner_rel():
+    return "sponsored noopener" if D.get("affiliates", {}).get("affiliate_active") else "noopener"
+
+def _partner_link(item):
+    url = (item or {}).get("url") or ""
+    label = (item or {}).get("label") or url
+    if not url:
+        return ""
+    return f'<a href="{e(url)}" rel="{_partner_rel()}" target="_blank">{e(label)}</a>'
+
+def trip_planning_links(city_id=None, heading="h2", include_tours=True, include_hotels=True, include_flights=True):
+    """Render the centralized trip-planning / book-and-compare block from data/site.json."""
+    affs = D.get("affiliates") or {}
+    tours = ((affs.get("tours") or {}).get("cities") or {})
+    hotels = ((affs.get("hotels") or {}).get("cities") or {})
+    flights = (affs.get("flights") or {}).get("searches") or []
+    city_ids = (city_id,) if city_id else HOST_CITY_ORDER
+    items = []
+    if include_hotels:
+        for cid in city_ids:
+            link = _partner_link(hotels.get(cid))
+            if link:
+                items.append(f"<li>Stay: {link}</li>")
+    if include_tours:
+        for cid in city_ids:
+            link = _partner_link(tours.get(cid))
+            if link:
+                items.append(f"<li>Tours: {link}</li>")
+    if include_flights:
+        for search in flights:
+            link = _partner_link(search)
+            if link:
+                items.append(f"<li>Flights: {link}</li>")
+    if not items:
+        return ""
+    if affs.get("affiliate_active"):
+        disclosure = affs.get("disclosure") or (
+            "Some links on this page are affiliate links. If you book through them, we may earn a commission at no extra cost to you."
+        )
+        note = f'<p class="note affiliate-disclosure">{e(disclosure)}</p>'
+    else:
+        independent = affs.get("independent_note") or "Independent planning links"
+        note = f'<p class="note">{e(independent)}</p>'
+    tag = "h3" if heading == "h3" else "h2"
+    sid = f"trip-planning-links-{city_id}" if city_id else "trip-planning-links"
+    return (
+        f'<section class="trip-links" id="{e(sid)}"><{tag}>Trip planning links</{tag}>'
+        f'<p class="kicker">Book &amp; compare</p>'
+        f'<ul>{"".join(items)}</ul>{note}</section>'
+    )
 
 def faq_items():
     T = D["tournament"]; ko = {k["slot"]: k for k in D["knockout_schedule"]}
@@ -313,6 +370,7 @@ def build_extra():
 <li><strong>USA as a best third:</strong> R16 (2) Brisbane, R16 (4) Perth, R16 (5) Sydney or R16 (6) Melbourne, depending on which other thirds qualify.{c(["schedule","format"])}</li>
 </ul>
 <p>Flexible flights and refundable rooms matter here: the venue for a knockout match is only known about a week ahead. Knockout ticket + hotel packages from the official travel agent are on the <a href="tickets.html">tickets page</a>.</p>
+{trip_planning_links()}
 {aff("hotels", "Search flexible-cancellation hotels")}
 <div class="callout">Get knockout scenarios by email as the pools play out: <a href="index.html#signup">join the weekly newsletter</a>.</div>
 </div></main>"""
@@ -339,6 +397,7 @@ def build_extra():
 <ul class="facts"><li>Start from the cheapest ticket category and an official package only if the convenience is worth it to you.</li>
 <li>Canada's three pool cities (Brisbane, Adelaide, Townsville) and the USA's (Melbourne, Perth, Adelaide) are far apart. Pick one or two matches rather than all three if budget is tight.</li>
 <li>Buy tickets only from official channels: unofficial tickets are invalid and entry will be denied.{c(["ticket_faq"])}</li></ul>
+{trip_planning_links()}
 {aff("flights", "Compare flights to Australia")}
 {aff("hotels", "Compare hotels in host cities")}
 </div></main>"""
@@ -415,7 +474,8 @@ def build_extra():
 <h2>Official packages</h2>
 <ul>{"".join(f'<li>{e(p["match"])}: {e(p["dates"])}, {e(p["from_price"])} ({e(p["seller"])}){c(p["sources"])}</li>' for p in D["knockout_packages"] if p["city"] == "Sydney")}</ul>
 <p><strong>Plan:</strong> <a href="{e(S["ta_sydney"]["url"])}" rel="noopener" target="_blank">Tourism Australia Sydney guide</a>{c(["ta_sydney"])} · <a href="{e(S["ap_sydney"]["url"])}" rel="noopener" target="_blank">Sydney Airport</a>{c(["ap_sydney"])}</p>
-<p class="note">Where to stay, stadium transport and fan zones: <span class="tbd">TBD</span>.</p>
+{trip_planning_links("sydney")}
+<p class="note">Stadium transport and fan zones: <span class="tbd">TBD</span>.</p>
 {aff("tours", "Things to do in Sydney")}
 </div></main>"""
     page("sydney.html", "Sydney guide: knockout matches, stadiums & tips for Canada/USA fans", body, c, "Sydney knockout fixtures (Round of 16 to final) with ET/PT times, stadiums, weather and official packages for North American rugby fans.")

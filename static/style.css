@@ -35,3 +35,9 @@ footer.site{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;col
 ul.facts li{margin-bottom:8px}
 .flag.upcoming{background:#fff3cd;color:#7a5b00}
 .affiliate{margin:16px 0}
+.trip-links{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
+.trip-links h2,.trip-links h3{margin:0 0 4px;font-size:1.05rem}
+.trip-links .kicker{margin:0 0 10px;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.trip-links ul{margin:6px 0 0;padding-left:18px}
+.trip-links li{margin:4px 0}
+.trip-links .note{margin:10px 0 0}
