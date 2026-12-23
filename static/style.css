@@ -11,7 +11,7 @@
       --photo-news-bg: #8d9791;
       --footer-bg: #18211d;
       --margin: 24px;
-      --serif: 'Instrument Serif', Georgia, serif;
+      --serif: 'Lora', Georgia, serif;
       --sans: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -145,7 +145,7 @@
     .hero-headline {
       font-family: var(--serif);
       font-size: clamp(56px, 6.8vw, 98px);
-      font-weight: 400;
+      font-weight: 600;
       line-height: 0.92;
       letter-spacing: -0.05em;
       color: var(--ink);
@@ -165,7 +165,7 @@
       margin-top: 52px;
       font-family: var(--serif);
       font-size: clamp(28px, 2.78vw, 40px);
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1.2;
       letter-spacing: -0.04em;
       color: var(--ink);
@@ -275,7 +275,7 @@
     .chapter-title {
       font-family: var(--serif);
       font-size: clamp(48px, 5.28vw, 76px);
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1;
       letter-spacing: -0.05em;
       color: var(--ink);
@@ -288,7 +288,7 @@
     .section-heading {
       font-family: var(--serif);
       font-size: clamp(44px, 5.28vw, 76px);
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1;
       letter-spacing: -0.05em;
       color: var(--ink);
@@ -367,7 +367,7 @@
     .match-city {
       font-family: var(--serif);
       font-size: 31px;
-      font-weight: 400;
+      font-weight: 600;
       line-height: 1.13;
       letter-spacing: -0.04em;
       color: var(--ink);
@@ -996,7 +996,7 @@
 .inner-main h1.page {
   font-family: var(--serif);
   font-size: clamp(44px, 5.5vw, 72px);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -1018,7 +1018,7 @@
 .inner-main h2 {
   font-family: var(--serif);
   font-size: clamp(32px, 3.6vw, 44px);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -1039,7 +1039,7 @@
 .inner-main h3 {
   font-family: var(--serif);
   font-size: 26px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--ink);
   margin-top: 28px;
@@ -1256,7 +1256,7 @@
 .sources h2 {
   font-family: var(--serif);
   font-size: 28px;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--ink);
   margin-bottom: 10px;
 }
