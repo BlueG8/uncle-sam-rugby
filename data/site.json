@@ -6,7 +6,7 @@
     "last_verified": "2026-11-29",
     "timezone_note": "ET and PT were converted from the official local kickoff times using the IANA time-zone database. In October 2027, ET is UTC−4 (EDT) and PT is UTC−7, before North American clocks change in November.",
     "site_url_default": "https://unclesamrugby.com",
-    "contact": "TBD",
+    "contact": "hello@unclesamrugby.com",
     "host": "GitHub Pages at unclesamrugby.com"
   },
   "tournament": {
@@ -1101,8 +1101,8 @@
       "city": "Melbourne",
       "station": "Melbourne (Olympic Park)",
       "oct_max": 20.6,
-      "oct_min": 11.0,
-      "oct_rain_mm": 68.0,
+      "oct_min": 11,
+      "oct_rain_mm": 68,
       "oct_rain_days": 9.1,
       "nov_max": 22.1,
       "nov_min": 12.7,
@@ -1113,7 +1113,7 @@
       "station": "Perth Metro",
       "oct_max": 23.4,
       "oct_min": 11.7,
-      "oct_rain_mm": 40.0,
+      "oct_rain_mm": 40,
       "oct_rain_days": 5.9,
       "nov_max": 26.7,
       "nov_min": 14.4,
@@ -1127,7 +1127,7 @@
       "oct_rain_mm": 40.9,
       "oct_rain_days": 6.3,
       "nov_max": 25.3,
-      "nov_min": 14.0,
+      "nov_min": 14,
       "src": "bom_adl"
     },
     {
@@ -1138,11 +1138,14 @@
       "oct_rain_mm": 23.9,
       "oct_rain_days": 2.9,
       "nov_max": 30.9,
-      "nov_min": 23.0,
+      "nov_min": 23,
       "src": "bom_tsv"
     }
   ],
   "affiliates": {
+    "affiliate_active": false,
+    "disclosure": "Some links on this page are affiliate links. If you book through them, we may earn a commission at no extra cost to you.",
+    "independent_note": "Independent planning links",
     "esim": {
       "program": "eSIM (e.g. Airalo or Holafly)",
       "url": "",
@@ -1156,17 +1159,90 @@
     "hotels": {
       "program": "Hotels (e.g. Booking.com or Expedia Group)",
       "url": "",
-      "status": "not joined"
+      "status": "not joined",
+      "provider": "Booking.com",
+      "cities": {
+        "sydney": {
+          "label": "Hotels in Sydney",
+          "url": "https://www.booking.com/city/au/sydney.html"
+        },
+        "melbourne": {
+          "label": "Hotels in Melbourne",
+          "url": "https://www.booking.com/city/au/melbourne.html"
+        },
+        "brisbane": {
+          "label": "Hotels in Brisbane",
+          "url": "https://www.booking.com/city/au/brisbane.html"
+        },
+        "perth": {
+          "label": "Hotels in Perth",
+          "url": "https://www.booking.com/city/au/perth.html"
+        },
+        "adelaide": {
+          "label": "Hotels in Adelaide",
+          "url": "https://www.booking.com/city/au/adelaide.html"
+        },
+        "townsville": {
+          "label": "Hotels in Townsville",
+          "url": "https://www.booking.com/city/au/townsville.html"
+        }
+      }
     },
     "tours": {
       "program": "Tours (e.g. GetYourGuide or Viator)",
       "url": "",
-      "status": "not joined"
+      "status": "not joined",
+      "provider": "GetYourGuide",
+      "cities": {
+        "sydney": {
+          "label": "Sydney tours and day trips",
+          "url": "https://www.getyourguide.com/sydney-l200/"
+        },
+        "melbourne": {
+          "label": "Melbourne tours and day trips",
+          "url": "https://www.getyourguide.com/melbourne-l202/"
+        },
+        "brisbane": {
+          "label": "Brisbane tours and day trips",
+          "url": "https://www.getyourguide.com/brisbane-l300/"
+        },
+        "perth": {
+          "label": "Perth tours and day trips",
+          "url": "https://www.getyourguide.com/perth-l385/"
+        },
+        "adelaide": {
+          "label": "Adelaide tours and day trips",
+          "url": "https://www.getyourguide.com/adelaide-l203/"
+        },
+        "townsville": {
+          "label": "Townsville tours and day trips",
+          "url": "https://www.getyourguide.com/townsville-l32124/"
+        }
+      }
     },
     "flights": {
       "program": "Flight search (e.g. via Travelpayouts)",
       "url": "",
-      "status": "not joined"
+      "status": "not joined",
+      "provider": "Google Flights",
+      "searches": [
+        {
+          "label": "Search flights to Australia",
+          "url": "https://www.google.com/travel/flights/region/flights-to-australia.html"
+        },
+        {
+          "label": "Flights from the United States to Australia",
+          "url": "https://www.google.com/travel/flights/flights-from-united-states-to-australia.html"
+        },
+        {
+          "label": "Flights from Canada to Australia",
+          "url": "https://www.google.com/travel/flights/flights-from-canada-to-australia.html"
+        },
+        {
+          "label": "Google Flights",
+          "url": "https://www.google.com/travel/flights"
+        }
+      ]
     },
     "gear": {
       "program": "Rugby gear",

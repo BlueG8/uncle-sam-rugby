@@ -10,13 +10,112 @@ S = D["sources"]
 M = D["meta"]
 e = html.escape
 
-NAV = [("index.html", "Home"), ("matches.html", "Match tracker"), ("knockouts.html", "If they advance"), ("tickets.html", "Tickets & packages"),
-       ("budget.html", "Trip budget"), ("getting-there.html", "Getting there"), ("cities.html", "Host cities"), ("entry.html", "Entry (ETA)"),
-       ("watch.html", "Watch at home"), ("faq.html", "FAQ")]
-GUIDES = [("sydney.html", "Sydney guide"), ("weather-packing.html", "Weather & packing"), ("phones-esim.html", "Phones & eSIMs"),
-          ("travel-insurance.html", "Travel insurance explained")]
+
+NAV_LEFT = [
+    ("matches.html", "Matches"),
+    ("knockouts.html", "Knockouts"),
+    ("cities.html", "Host Cities"),
+]
+NAV_RIGHT = [
+    ("budget.html", "Budget"),
+    ("tickets.html", "Tickets"),
+    ("getting-there.html", "Getting There"),
+    ("entry.html", "Entry & ETA"),
+    ("faq.html", "FAQ"),
+]
+GUIDES = [
+    ("sydney.html", "Sydney guide"),
+    ("weather-packing.html", "Weather & packing"),
+    ("phones-esim.html", "Phones & eSIMs"),
+    ("travel-insurance.html", "Travel insurance"),
+    ("watch.html", "Watch at home"),
+    ("australia-eta-for-canadian-and-us-passport-holders.html", "ETA article"),
+    ("fan-trip-budget-for-australia-2027.html", "Budget article"),
+    ("flights-to-australia-from-toronto-vancouver-and-us-hubs.html", "Flights article"),
+    ("weather-and-packing-for-australia-in-october-and-november.html", "Packing article"),
+]
 SITE_URL = os.environ.get("SITE_URL", M.get("site_url_default", "https://unclesamrugby.com")).rstrip("/")
 PAGES = []
+
+JUICE_FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">"""
+
+JUICE_INIT_SCRIPT = """<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-ready');
+  }
+</script>"""
+
+JUICE_BODY_SCRIPT = """<script>
+  (function () {
+    try {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+
+      var revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      var heroPhoto = document.querySelector('.hero-photo');
+      var heroWrap = document.querySelector('.hero-photo-wrap');
+      var newsBg = document.querySelector('.newsletter-bg');
+      var newsBand = document.querySelector('.newsletter-band');
+
+      if (heroPhoto) {
+        requestAnimationFrame(function () {
+          heroPhoto.classList.remove('pre-enter');
+        });
+      }
+
+      var ticking = false;
+      function updateParallax() {
+        ticking = false;
+        var vh = window.innerHeight || 800;
+        if (heroWrap && heroPhoto) {
+          var rect = heroWrap.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < vh) {
+            var progress = (vh - rect.top) / (vh + rect.height);
+            var offset = (progress - 0.5) * 60;
+            heroPhoto.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0)';
+          }
+        }
+        if (newsBand && newsBg) {
+          var nRect = newsBand.getBoundingClientRect();
+          if (nRect.bottom > 0 && nRect.top < vh) {
+            var nProgress = (vh - nRect.top) / (vh + nRect.height);
+            var nOffset = (nProgress - 0.5) * 40;
+            newsBg.style.transform = 'translate3d(0, ' + nOffset.toFixed(2) + 'px, 0)';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
+    } catch (err) {
+      document.documentElement.classList.remove('js-ready');
+    }
+  })();
+</script>"""
+
+JUICE_NEWSLETTER_BAND = "<!-- Newsletter Band -->\n    <section id=\"newsletter\" class=\"newsletter-band\" aria-label=\"Weekly newsletter signup\">\n      <img\n        class=\"newsletter-bg\"\n        data-img=\"1\"\n        src=\"https://images.tryjuice.ai/assets/gen_xlQ5umpbeQ61l6yjnh6wE4Fh/1.jpg\"\n        alt=\"Packed Sydney stadium under a sweeping roof in warm evening match light, with a green pitch and crowds in the stands.\"\n        width=\"1440\"\n        height=\"620\"\n      >\n      <div class=\"newsletter-scrim\" aria-hidden=\"true\"></div>\n      <div class=\"newsletter-inner\">\n        <p class=\"newsletter-statement\">Get the latest match updates, ticket releases and trip planning tips delivered straight to your inbox.</p>\n        <form class=\"newsletter-form\" action=\"https://app.kit.com/forms/10258688/subscriptions\" method=\"post\">\n          <div class=\"email-field-wrap\">\n            <label for=\"newsletterEmail\" class=\"sr-only\" style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);\">Email address</label>\n            <input\n              type=\"email\"\n              id=\"newsletterEmail\"\n              name=\"email_address\"\n              class=\"email-input\"\n              placeholder=\"Enter your email\"\n              autocomplete=\"email\"\n              required\n            >\n          </div>\n          <button type=\"submit\" class=\"subscribe-btn\">\n            <span>Subscribe</span>\n            <svg class=\"icon-arrow-r\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line>\n              <polyline points=\"12 5 19 12 12 19\"></polyline>\n            </svg>\n          </button>\n        </form>\n        <p class=\"newsletter-fine\">Weekly newsletter for USA and Canadian supporters. Unsubscribe anytime.</p>\n      </div>\n    </section>"
+
+JUICE_HOME_MAIN = "<main>\n    <!-- Hero -->\n    <section class=\"hero\">\n      <div class=\"container\">\n        <div class=\"hero-headline-mask\">\n          <h1 class=\"hero-headline\">Rugby is coming to Australia.</h1>\n        </div>\n        <p class=\"hero-lede\">An all-new guide to planning your trip to the 2027 Men&rsquo;s International Rugby Tournament.</p>\n      </div>\n      <div class=\"hero-photo-wrap\">\n        <img\n          class=\"hero-photo pre-enter\"\n          data-img=\"0\"\n          src=\"https://images.tryjuice.ai/assets/gen_xlQ5umpbeQ61l6yjnh6wE4Fh/0.jpg\"\n          alt=\"Wide panoramic view of an Australian rugby stadium in bright daytime sun, seen from high in the stands looking down the length of the vivid green pitch.\"\n          width=\"1440\"\n          height=\"740\"\n        >\n      </div>\n    </section>\n\n    <!-- Chapter 01: The Event -->\n    <section id=\"matches\" class=\"chapter chapter-event\">\n      <div class=\"chapter-rule-wrap\">\n        <div class=\"chapter-rule\" data-reveal></div>\n      </div>\n      <div class=\"container\">\n        <div class=\"chapter-row\" data-reveal>\n          <span class=\"chapter-num\">01</span>\n          <h2 class=\"chapter-title\">The Event</h2>\n        </div>\n\n        <div class=\"chapter-body-offset\">\n          <p class=\"section-heading\">1 October to 13 November 2027.<br>Seven cities, eight stadiums, 24 teams, 52 matches.</p>\n          <p class=\"chapter-intro\">Pool play kicks off in Melbourne, Brisbane and Townsville. The USA opens against France at Docklands Stadium. Canada travels to Brisbane to face Argentina.</p>\n        </div>\n\n        <!-- USA (Pool E) -->\n        <div class=\"match-block\">\n          <div class=\"block-label\">USA (Pool E)</div>\n          <div class=\"match-calendar\">\n            <div class=\"match-col\">\n              <article class=\"match-row\">\n                <div class=\"match-date\"><span>Sat</span><span>02 Oct</span></div>\n                <div class=\"match-main\">\n                  <h3 class=\"match-city\">Melbourne</h3>\n                  <p class=\"match-fixture\">France v USA</p>\n                  <p class=\"match-venue\"><span>Docklands Stadium</span><span>Melbourne, Australia</span></p>\n                </div>\n                <div class=\"match-time\">17:45<span class=\"match-tz\">AEST</span></div>\n              </article>\n\n              <article class=\"match-row\">\n                <div class=\"match-date\"><span>Sat</span><span>09 Oct</span></div>\n                <div class=\"match-main\">\n                  <h3 class=\"match-city\">Perth</h3>\n                  <p class=\"match-fixture\">USA v Samoa</p>\n                  <p class=\"match-venue\"><span>Perth Stadium</span><span>Perth, Australia</span></p>\n                </div>\n                <div class=\"match-time\">12:15<span class=\"match-tz\">AWST</span></div>\n              </article>\n            </div>\n\n            <div class=\"match-col\">\n              <article class=\"match-row\">\n                <div class=\"match-date\"><span>Fri</span><span>15 Oct</span></div>\n                <div class=\"match-main\">\n                  <h3 class=\"match-city\">Adelaide</h3>\n                  <p class=\"match-fixture\">Japan v USA</p>\n                  <p class=\"match-venue\"><span>Adelaide Oval</span><span>Adelaide, Australia</span></p>\n                </div>\n                <div class=\"match-time\">20:00<span class=\"match-tz\">ACDT</span></div>\n              </article>\n            </div>\n          </div>\n        </div>\n\n        <!-- Canada (Pool C) -->\n        <div class=\"match-block\">\n          <div class=\"block-label\">Canada (Pool C)</div>\n          <div class=\"match-calendar\">\n            <div class=\"match-col\">\n              <article class=\"match-row\">\n                <div class=\"match-date\"><span>Mon</span><span>04 Oct</span></div>\n                <div class=\"match-main\">\n                  <h3 class=\"match-city\">Brisbane</h3>\n                  <p class=\"match-fixture\">Argentina v Canada</p>\n                  <p class=\"match-venue\"><span>Brisbane Stadium</span><span>Brisbane, Australia</span></p>\n                </div>\n                <div class=\"match-time\">18:45<span class=\"match-tz\">AEST</span></div>\n              </article>\n\n              <article class=\"match-row\">\n                <div class=\"match-date\"><span>Sun</span><span>10 Oct</span></div>\n                <div class=\"match-main\">\n                  <h3 class=\"match-city\">Adelaide</h3>\n                  <p class=\"match-fixture\">Fiji v Canada</p>\n                  <p class=\"match-venue\"><span>Adelaide Oval</span><span>Adelaide, Australia</span></p>\n                </div>\n                <div class=\"match-time\">12:15<span class=\"match-tz\">ACDT</span></div>\n              </article>\n            </div>\n\n            <div class=\"match-col\">\n              <article class=\"match-row\">\n                <div class=\"match-date\"><span>Sat</span><span>16 Oct</span></div>\n                <div class=\"match-main\">\n                  <h3 class=\"match-city\">Townsville</h3>\n                  <p class=\"match-fixture\">Spain v Canada</p>\n                  <p class=\"match-venue\"><span>North Queensland Stadium</span><span>Townsville, Australia</span></p>\n                </div>\n                <div class=\"match-time\">20:15<span class=\"match-tz\">AEST</span></div>\n              </article>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- Chapter 02: What it costs -->\n    <section id=\"budget\" class=\"chapter\">\n      <div class=\"chapter-rule-wrap\">\n        <div class=\"chapter-rule\" data-reveal></div>\n      </div>\n      <div class=\"container\">\n        <div class=\"chapter-row\" data-reveal>\n          <span class=\"chapter-num\">02</span>\n          <h2 class=\"chapter-title\">What it costs</h2>\n        </div>\n\n        <div class=\"chapter-body-offset\">\n          <p class=\"section-heading\">Here&rsquo;s what the trip<br>could cost.</p>\n          <p class=\"chapter-intro\">Verified baseline costs for a three-match trip to Australia in October 2027, using official ticket channels only.</p>\n        </div>\n\n        <div class=\"cost-block\">\n          <div class=\"block-label\">Three-match trip</div>\n          <div class=\"cost-grid\">\n            <div class=\"cost-cell row-1\" data-reveal>\n              <div class=\"cost-figure\">AUD $1,573+</div>\n              <p class=\"cost-note\">Official 3-night ticket + hotel fan packages via Southern World, per person (twin share).</p>\n            </div>\n            <div class=\"cost-cell row-1\" data-reveal>\n              <div class=\"cost-figure\">AUD $40+</div>\n              <p class=\"cost-note\">Adult match tickets per game (child tickets from AUD $20), no booking fees, official channels only.</p>\n            </div>\n            <div class=\"cost-cell row-1\" data-reveal>\n              <div class=\"cost-figure\">AUD $20</div>\n              <p class=\"cost-note\">Australian ETA visa (subclass 601) via the official Australian ETA app.</p>\n            </div>\n\n            <div class=\"cost-cell row-2\" data-reveal>\n              <div class=\"cost-figure\">TBD</div>\n              <p class=\"cost-note\">October 2027 airfares are TBD until airline schedules open.</p>\n            </div>\n            <div class=\"cost-cell row-2\" data-reveal>\n              <div class=\"cost-figure\">TBD</div>\n              <p class=\"cost-note\">Standalone hotel rates for October 2027 are TBD until schedules open.</p>\n            </div>\n            <div class=\"cost-cell row-2\" data-reveal>\n              <div class=\"cost-figure\">TBD</div>\n              <p class=\"cost-note\">Domestic flights between host cities vary by route and booking timing.</p>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- Chapter 03: Plan your trip -->\n    <section id=\"plan\" class=\"chapter\">\n      <div class=\"chapter-rule-wrap\">\n        <div class=\"chapter-rule\" data-reveal></div>\n      </div>\n      <div class=\"container\">\n        <div class=\"chapter-row\" data-reveal>\n          <span class=\"chapter-num\">03</span>\n          <h2 class=\"chapter-title\">Plan your trip</h2>\n        </div>\n\n        <p class=\"plan-statement\">Everything you need to plan your trip to Australia for rugby in 2027: tickets, visas, flights, hotels, tours and more.</p>\n\n        <div class=\"plan-grid\">\n          <div class=\"plan-col\">\n            <article id=\"tickets\" class=\"plan-card\" data-reveal style=\"--card-delay: 0ms;\">\n              <div class=\"card-body\">\n                <h3 class=\"card-title\">Tickets &amp; Hospitality</h3>\n                <p class=\"card-copy\">Browse official match tickets, group travel and hospitality experiences through authorised ticketing channels only, with no resale.</p>\n              </div>\n              <a class=\"card-link\" href=\"tickets.html\">\n                <span>Explore ticketing options</span>\n                <svg class=\"icon-arrow-ne\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line>\n                  <polyline points=\"7 7 17 7 17 17\"></polyline>\n                </svg>\n              </a>\n            </article>\n\n            <article class=\"plan-card\" data-reveal style=\"--card-delay: 160ms;\">\n              <div class=\"card-body\">\n                <h3 class=\"card-title\">Tours &amp; Experiences</h3>\n                <p class=\"card-copy\">Discover guided tours, cultural experiences and local activities across Australia&rsquo;s rugby host cities with GetYourGuide Australia tours.</p>\n              </div>\n              <a class=\"card-link\" href=\"https://www.getyourguide.com/australia-l169011/\" target=\"_blank\" rel=\"noopener noreferrer sponsored\">\n                <span>Browse GetYourGuide Australia tours</span>\n                <svg class=\"icon-arrow-ne\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line>\n                  <polyline points=\"7 7 17 7 17 17\"></polyline>\n                </svg>\n              </a>\n            </article>\n\n            <article class=\"plan-card\" data-reveal style=\"--card-delay: 320ms;\">\n              <div class=\"card-body\">\n                <h3 class=\"card-title\">Hotels &amp; Accommodation</h3>\n                <p class=\"card-copy\">Compare host-city hotels and accommodation on Booking.com, from budget-friendly stays to match-day options across Australia.</p>\n              </div>\n              <a class=\"card-link\" href=\"https://www.booking.com/country/au.html\" target=\"_blank\" rel=\"noopener noreferrer sponsored\">\n                <span>Find Booking.com host-city hotels</span>\n                <svg class=\"icon-arrow-ne\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line>\n                  <polyline points=\"7 7 17 7 17 17\"></polyline>\n                </svg>\n              </a>\n            </article>\n          </div>\n\n          <div class=\"plan-col\">\n            <article class=\"plan-card\" data-reveal style=\"--card-delay: 80ms;\">\n              <div class=\"card-body\">\n                <h3 class=\"card-title\">Flights &amp; Travel</h3>\n                <p class=\"card-copy\">Search flights to Australia and between host cities on Google Flights to build your multi-city rugby itinerary once schedules open.</p>\n              </div>\n              <a class=\"card-link\" href=\"https://www.google.com/travel/flights/region/flights-to-australia.html\" target=\"_blank\" rel=\"noopener noreferrer\">\n                <span>Search Google Flights</span>\n                <svg class=\"icon-arrow-ne\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line>\n                  <polyline points=\"7 7 17 7 17 17\"></polyline>\n                </svg>\n              </a>\n            </article>\n\n            <article id=\"entry-eta\" class=\"plan-card\" data-reveal style=\"--card-delay: 240ms;\">\n              <div class=\"card-body\">\n                <h3 class=\"card-title\">Visa &amp; Entry</h3>\n                <p class=\"card-copy\">Learn about the Australian ETA visa (subclass 601), passport requirements and step-by-step entry guidance for USA and Canadian fans.</p>\n              </div>\n              <a class=\"card-link\" href=\"entry.html\">\n                <span>Check visa requirements</span>\n                <svg class=\"icon-arrow-ne\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line>\n                  <polyline points=\"7 7 17 7 17 17\"></polyline>\n                </svg>\n              </a>\n            </article>\n\n            <article id=\"getting-there\" class=\"plan-card\" data-reveal style=\"--card-delay: 400ms;\">\n              <div class=\"card-body\">\n                <h3 class=\"card-title\">Getting There</h3>\n                <p class=\"card-copy\">Compare host cities, stadium locations and travel routes to plan where to attend your pool matches across Australia.</p>\n              </div>\n              <a class=\"card-link\" href=\"cities.html\">\n                <span>Explore host cities</span>\n                <svg class=\"icon-arrow-ne\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"></line>\n                  <polyline points=\"7 7 17 7 17 17\"></polyline>\n                </svg>\n              </a>\n            </article>\n          </div>\n        </div>\n\n        <p class=\"plan-disclosure\">Disclosure: Some trip-planning links above, including GetYourGuide and Booking.com, are affiliate links. If you book through them, Uncle Sam Rugby may earn a small commission at no extra cost to you. Match tickets should always be purchased through official channels only.</p>\n      </div>\n    </section>\n\n    <!-- Newsletter Band -->\n    <section id=\"newsletter\" class=\"newsletter-band\" aria-label=\"Weekly newsletter signup\">\n      <img\n        class=\"newsletter-bg\"\n        data-img=\"1\"\n        src=\"https://images.tryjuice.ai/assets/gen_xlQ5umpbeQ61l6yjnh6wE4Fh/1.jpg\"\n        alt=\"Packed Sydney stadium under a sweeping roof in warm evening match light, with a green pitch and crowds in the stands.\"\n        width=\"1440\"\n        height=\"620\"\n      >\n      <div class=\"newsletter-scrim\" aria-hidden=\"true\"></div>\n      <div class=\"newsletter-inner\">\n        <p class=\"newsletter-statement\">Get the latest match updates, ticket releases and trip planning tips delivered straight to your inbox.</p>\n        <form class=\"newsletter-form\" action=\"https://app.kit.com/forms/10258688/subscriptions\" method=\"post\">\n          <div class=\"email-field-wrap\">\n            <label for=\"newsletterEmail\" class=\"sr-only\" style=\"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);\">Email address</label>\n            <input\n              type=\"email\"\n              id=\"newsletterEmail\"\n              name=\"email_address\"\n              class=\"email-input\"\n              placeholder=\"Enter your email\"\n              autocomplete=\"email\"\n              required\n            >\n          </div>\n          <button type=\"submit\" class=\"subscribe-btn\">\n            <span>Subscribe</span>\n            <svg class=\"icon-arrow-r\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line>\n              <polyline points=\"12 5 19 12 12 19\"></polyline>\n            </svg>\n          </button>\n        </form>\n        <p class=\"newsletter-fine\">Weekly newsletter for USA and Canadian supporters. Unsubscribe anytime.</p>\n      </div>\n    </section>\n  </main>"
 
 class Cites:
     """Collects sources used on a page and returns numbered superscript links."""
@@ -37,49 +136,88 @@ class Cites:
 def tbd(text):
     return re.sub(r"\bTBD\b", '<span class="tbd">TBD</span>', e(text))
 
-SIGNUP = """<div class="signup" id="signup">
-<form action="https://app.kit.com/forms/10258688/subscriptions" method="post">
-<label for="email" style="position:absolute;left:-9999px">Email address</label>
-<input type="email" id="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
-<button type="submit">Get the weekly email</button>
-<small>One email a week: fixture changes, ticket-phase alerts, flight and entry updates. Unsubscribe anytime. See our <a href="privacy.html">privacy page</a>.</small>
-</form></div>"""
+SIGNUP = ""
 
-# Added Dec 14, 2026: pages without their own signup form get this block just above the footer.
-SIGNUP_FOOTER = """<div class="wrap"><section class="signup" id="signup" style="margin:24px auto">
-<h2 style="margin-top:0;font-size:1.2rem">Get the weekly email</h2>
-<form action="https://app.kit.com/forms/10258688/subscriptions" method="post">
-<label for="email-footer" style="position:absolute;left:-9999px">Email address</label>
-<input type="email" id="email-footer" name="email_address" placeholder="you@example.com" required autocomplete="email">
-<button type="submit">Get the weekly email</button>
-<small>One email a week: fixture changes, ticket-phase alerts, flight and entry updates. Unsubscribe anytime. See our <a href="privacy.html">privacy page</a>.</small>
-</form></section></div>
-"""
+def render_nav(fname):
+    left = "".join(f'<li><a class="nav-link" href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{e(t)}</a></li>' for h, t in NAV_LEFT)
+    right = "".join(f'<li><a class="nav-link" href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{e(t)}</a></li>' for h, t in NAV_RIGHT)
+    return f"""<header>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-groups">
+      <ul class="nav-group">{left}</ul>
+      <ul class="nav-group">{right}</ul>
+    </div>
+    <a class="wordmark" href="index.html">Uncle Sam Rugby</a>
+  </nav>
+</header>"""
 
-def page(fname, title, body, cites, desc="", jsonld=None, sitemap=True):
+def render_footer(is_home=False):
+    guides_row = ""
+    if not is_home:
+        glinks = "".join(f'<a href="{h}">{e(t)}</a>' for h, t in GUIDES)
+        guides_row = f'<div class="footer-guides"><span>More guides:</span>{glinks}</div>'
+    return f"""<footer class="site-footer">
+  <div class="footer-inner">
+    <address class="footer-address">
+      <div>Uncle Sam Rugby, Independent fan guide</div>
+      <div>Contact: <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a></div>
+    </address>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Uncle Sam Rugby. Uncle Sam Rugby is an independent fan guide not affiliated with tournament organisers, World Rugby, Rugby Australia, USA Rugby or Rugby Canada. All trademarks belong to their respective owners.</p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      </div>
+    </div>
+    {guides_row}
+  </div>
+</footer>"""
+
+def page(fname, title, body, cites, desc="", jsonld=None, sitemap=True, is_home=False):
     if sitemap: PAGES.append(fname)
     url = SITE_URL + "/" + ("" if fname == "index.html" else fname)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
-    guides = " · ".join(f'<a href="{h}">{e(t)}</a>' for h, t in GUIDES)
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{e(t)}</a>' for h, t in NAV)
-    doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)} | {e(M["brand"])}</title>
-<meta name="description" content="{e(desc or M["tagline"])}">
-<link rel="canonical" href="{e(url)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{e(M["brand"])}">
-<meta property="og:title" content="{e(title)} | {e(M["brand"])}"><meta property="og:description" content="{e(desc or M["tagline"])}">
-<meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(SITE_URL)}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">{ld}</head><body>
-<header class="site"><div class="wrap"><a class="logo" href="index.html">Uncle Sam<span> Rugby</span></a><nav aria-label="Main">{nav}</nav></div></header>
-{body}
-<div class="wrap">{cites.block() if cites else ""}</div>
-{"" if "forms/10258688/subscriptions" in body else SIGNUP_FOOTER}<footer class="site"><div class="wrap">
-<p><strong>Guides:</strong> {guides}</p>
-<p>{e(M["brand"])} is an independent fan travel guide. We're not affiliated with, endorsed by or connected to World Rugby, the tournament organisers, any team or any union. Team and tournament names are used only to describe the matches.</p>
-<p>We never sell or link to ticket resale. Some links may be affiliate links: <a href="affiliate-disclosure.html">affiliate disclosure</a> · <a href="privacy.html">privacy</a> · Last checked {e(M["last_verified"])}.</p>
-</div></footer></body></html>"""
+    page_title = "Uncle Sam Rugby | 2027 Australia Fan Trip-Planning Guide" if is_home else f"{e(title)} | {e(M['brand'])}"
+    if is_home:
+        main_html = body
+        sources_html = ""
+        newsletter_html = ""
+    else:
+        main_html = body.replace("<main>", '<main class="inner-main">', 1)
+        cblock = cites.block() if cites else ""
+        sources_html = f'<div class="wrap sources-wrap">{cblock}</div>' if cblock else ""
+        newsletter_html = JUICE_NEWSLETTER_BAND
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{page_title}</title>
+  <meta name="description" content="{e(desc or M["tagline"])}">
+  <link rel="canonical" href="{e(url)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{e(M["brand"])}">
+  <meta property="og:title" content="{page_title}">
+  <meta property="og:description" content="{e(desc or M["tagline"])}">
+  <meta property="og:url" content="{e(url)}">
+  <meta property="og:image" content="{e(SITE_URL)}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  {JUICE_FONTS}
+  <link rel="stylesheet" href="style.css">
+  {ld}
+</head>
+<body>
+  {JUICE_INIT_SCRIPT}
+  {render_nav(fname)}
+  {main_html}
+  {sources_html}
+  {newsletter_html}
+  {render_footer(is_home=is_home)}
+  {JUICE_BODY_SCRIPT}
+</body>
+</html>
+"""
     (OUT / fname).write_text(doc)
 
 def match_rows(c, team=None):
@@ -100,31 +238,15 @@ def build():
     for f in (ROOT / "static").iterdir(): shutil.copy(f, OUT / f.name)
     T = D["tournament"]
 
-    # HOME
-    c = Cites()
-    nxt = sorted(D["matches"], key=lambda m: m["date_local"])
-    cards = "".join(f'<div class="card"><h3>{e(m["fixture"])}</h3><div>{e(m["day_local"])} · {e(m["venue"])}</div><div class="note">{e(m["kickoff_local"])} {e(m["tz_local"])} · {e(m["et"])}</div></div>' for m in nxt)
-    body = f"""<section class="hero"><div class="wrap">
-<div class="countdown" id="cd">Tournament: {e(T["dates"])}</div>
-<h1>Your trip planner for following Canada and the USA to Australia in 2027</h1>
-<p class="lead">Fixtures with home-time kickoffs, official ticket phases, flight routings from YYZ, YVR and US hubs, host-city guides and Australia's ETA. All in one place, with sources on every page, plus one email a week.</p>
-{SIGNUP}</div></section>
-<main><div class="wrap">
-<h2>What's on</h2>
-<p>The 2027 men's World Cup in Australia runs {e(T["dates"])}: {T["teams"]} teams, {T["matches"]} matches, {T["host_cities"]} host cities and {T["stadiums"]} stadiums.{c(T["sources"])} Canada and the USA have both qualified.{c(["rc_qual","wr_usa"])}</p>
-<div class="grid">{cards}</div>
-<p><a href="matches.html">Full match tracker with ET/PT times →</a></p>
-<h2>Plan your trip</h2>
-<div class="grid">
-<div class="card"><h3><a href="tickets.html">Tickets &amp; packages</a></h3>Official sale phases, official ticket + hotel packages, and "from" prices. No resale, ever.</div>
-<div class="card"><h3><a href="getting-there.html">Getting there</a></h3>Routings from Toronto, Vancouver and major US hubs.</div>
-<div class="card"><h3><a href="cities.html">Host cities</a></h3>Brisbane, Adelaide, Townsville, Melbourne and Perth: where Canada and the USA play.</div>
-<div class="card"><h3><a href="entry.html">Entry (ETA)</a></h3>What Canadian and US passport holders need, from official sources.</div>
-</div>
-<div class="callout"><strong>Tickets:</strong> remaining tickets went on general sale on Oct 1, 2026. Buy only through official channels: tickets from unauthorised sources are invalid.{c(["ticket_faq","wr_one_year"])}</div>
-</div></main>
-<script>(function(){{var k=new Date("{T["start_iso"]}"),d=Math.ceil((k-new Date())/864e5);if(d>0)document.getElementById("cd").textContent=d+" days to kickoff · {e(T["dates"])}";}})();</script>"""
-    page("index.html", "Canada & USA fan trip planner for Australia 2027", body, c)
+    # HOME (1:1 Juice design port)
+    page(
+        "index.html",
+        "2027 Australia Fan Trip-Planning Guide",
+        JUICE_HOME_MAIN,
+        None,
+        "An independent fan trip-planning guide and weekly newsletter for USA and Canadian rugby supporters travelling to Australia for the 2027 men's international rugby tournament.",
+        is_home=True,
+    )
 
     # MATCHES
     c = Cites()
@@ -141,7 +263,7 @@ def build():
 <p class="sub">Opponents and which slot each team lands in are <span class="tbd">TBD</span> until the pools finish.{c(["schedule"])}</p>
 <div class="tablewrap"><table><tr><th>Slot</th><th>Date</th><th>Kickoff</th><th>Venue</th><th>Could involve</th></tr>{ko}</table></div>
 <p class="note">{tbd(D["knockout_note"])}{c(["schedule"])}</p>
-<div class="callout">Get fixture or time changes by email: <a href="index.html#signup">join the weekly newsletter</a>.</div>
+<div class="callout">Get fixture or time changes by email: <a href="#newsletter">join the weekly newsletter</a>.</div>
 </div></main>"""
     page("matches.html", "Canada & USA match tracker", body, c, "Canada and USA pool fixtures in Australia 2027 with local, ET and PT kickoff times.")
 
@@ -178,6 +300,7 @@ def build():
 <div class="grid">{blocks}</div>
 <h2>Inside Australia</h2><p>{tbd(F["domestic"])}{c(["schedule"])}</p>
 <p class="note">Qantas notes that some international flights remain subject to government and regulatory approval.{c(["qantas"])}</p>
+{trip_planning_links(include_tours=False, include_hotels=False, include_flights=True)}
 </div></main>"""
     page("getting-there.html", "Getting there: flights from Canada & the USA", body, c)
 
@@ -189,15 +312,16 @@ def build():
         ml = "".join(f'<li><strong>{e(m["fixture"])}</strong>: {e(m["day_local"])}, {e(m["kickoff_local"])} {e(m["tz_local"])} ({e(m["et"])})</li>' for m in ms)
         pk = [p for p in D["packages"] if p["city"] == ct["name"]]
         pl = "".join(f'<li>{e(p["match"])}: {e(p["from_price"])} ({e(p["seller"])}){c(p["sources"])}</li>' for p in pk)
-        secs += f"""<section class="card" id="{ct["id"]}" style="margin-bottom:16px">
-<h2 style="margin-top:0">{e(ct["name"])} <span class="note">| {e(ct["local_name"])}, {e(ct["state"])}</span></h2>
+        secs += f"""<section class="card" id="{ct["id"]}" >
+<h2 >{e(ct["name"])} <span class="note">| {e(ct["local_name"])}, {e(ct["state"])}</span></h2>
 <p><strong>Venue:</strong> {e(ct["venue"])}{c(ct["sources"])} · <strong>Time zone:</strong> {e(ct["tz"])}</p>
 <p><strong>Canada / USA matches here:</strong></p><ul>{ml}</ul>
 <p>{e(ct["notes"])}{c(ct["sources"])}</p>
 {f'<p><strong>Official package "from" prices:</strong></p><ul>{pl}</ul>' if pl else ''}
 {"".join(f'<p class="note">Official hospitality, {e(m["fixture"])}: {tbd(m["hospitality_from"])}{c(["hosp"])}</p>' for m in ms if m.get("hospitality_from"))}
 <p><strong>Plan:</strong> <a href="{e(S[ct["tourism_src"]]["url"])}" rel="noopener" target="_blank">Tourism Australia city guide</a>{c([ct["tourism_src"]])} · <a href="{e(S[ct["airport_src"]]["url"])}" rel="noopener" target="_blank">Airport</a>{c([ct["airport_src"]])}</p>
-<p class="note">Where to stay, getting to the stadium, and fan zones: <span class="tbd">TBD</span>.</p>
+{trip_planning_links(ct["id"], heading="h3", include_flights=False)}
+<p class="note">Getting to the stadium and fan zones: <span class="tbd">TBD</span>.</p>
 </section>"""
     body = f"""<main><div class="wrap">
 <h1 class="page">Host-city mini guides</h1>
@@ -240,7 +364,7 @@ def build():
 <li>We never earn money from ticket resale, and we never link to resale sites.</li>
 <li>Any sponsored newsletter placement is labelled "Sponsored".</li></ul>
 <p>Affiliate partners we may use in future include travel booking, eSIM, travel insurance and rugby gear retailers. When active, they'll be listed here: <span class="tbd">TBD</span>.</p>
-<p>Questions: contact address <span class="tbd">TBD</span>.</p>
+<p>Questions: <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a>.</p>
 </div></main>"""
     page("affiliate-disclosure.html", "Affiliate disclosure", body, None)
 
@@ -254,19 +378,74 @@ def build():
 <li><strong>Analytics:</strong> none at launch. If we add privacy-friendly analytics later, we'll update this page.</li>
 <li><strong>Cookies:</strong> this site sets no cookies of its own. Affiliate partners' sites may set cookies after you click through to them.</li></ul>
 <h2>What we don't do</h2><ul><li>We don't sell or rent your email address.</li></ul>
-<h2>Your rights</h2><p>Canadian (PIPEDA) and US readers can ask to access or delete their data. Contact: <span class="tbd">TBD</span>.</p>
+<h2>Your rights</h2><p>Canadian (PIPEDA) and US readers can ask to access or delete their data. Contact: <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a>.</p>
 </div></main>"""
     page("privacy.html", "Privacy", body, None)
 
     build_extra()
     print("Built", len(list(OUT.glob("*.html"))), "pages into", OUT)
 
+HOST_CITY_ORDER = ("sydney", "melbourne", "brisbane", "perth", "adelaide", "townsville")
+
 def aff(key, label):
     """Affiliate placeholder. Renders a marked link only when site.json affiliates[key].url is filled; otherwise an HTML comment."""
     a = D.get("affiliates", {}).get(key, {})
     if a.get("url"):
-        return f'<p class="affiliate"><a href="{e(a["url"])}" rel="sponsored noopener" target="_blank">{e(label)}</a> <span class="note">(affiliate link)</span></p>'
+        rel = "sponsored noopener" if D.get("affiliates", {}).get("affiliate_active") else "noopener"
+        mark = ' <span class="note">(affiliate link)</span>' if D.get("affiliates", {}).get("affiliate_active") else ""
+        return f'<p class="affiliate"><a href="{e(a["url"])}" rel="{rel}" target="_blank">{e(label)}</a>{mark}</p>'
     return f"<!-- AFFILIATE PLACEHOLDER: {e(key)} ({e(a.get('program',''))}) not joined yet -->"
+
+def _partner_rel():
+    return "sponsored noopener" if D.get("affiliates", {}).get("affiliate_active") else "noopener"
+
+def _partner_link(item):
+    url = (item or {}).get("url") or ""
+    label = (item or {}).get("label") or url
+    if not url:
+        return ""
+    return f'<a href="{e(url)}" rel="{_partner_rel()}" target="_blank">{e(label)}</a>'
+
+def trip_planning_links(city_id=None, heading="h2", include_tours=True, include_hotels=True, include_flights=True):
+    """Render the centralized trip-planning / book-and-compare block from data/site.json."""
+    affs = D.get("affiliates") or {}
+    tours = ((affs.get("tours") or {}).get("cities") or {})
+    hotels = ((affs.get("hotels") or {}).get("cities") or {})
+    flights = (affs.get("flights") or {}).get("searches") or []
+    city_ids = (city_id,) if city_id else HOST_CITY_ORDER
+    items = []
+    if include_hotels:
+        for cid in city_ids:
+            link = _partner_link(hotels.get(cid))
+            if link:
+                items.append(f"<li>Stay: {link}</li>")
+    if include_tours:
+        for cid in city_ids:
+            link = _partner_link(tours.get(cid))
+            if link:
+                items.append(f"<li>Tours: {link}</li>")
+    if include_flights:
+        for search in flights:
+            link = _partner_link(search)
+            if link:
+                items.append(f"<li>Flights: {link}</li>")
+    if not items:
+        return ""
+    if affs.get("affiliate_active"):
+        disclosure = affs.get("disclosure") or (
+            "Some links on this page are affiliate links. If you book through them, we may earn a commission at no extra cost to you."
+        )
+        note = f'<p class="note affiliate-disclosure">{e(disclosure)}</p>'
+    else:
+        independent = affs.get("independent_note") or "Independent planning links"
+        note = f'<p class="note">{e(independent)}</p>'
+    tag = "h3" if heading == "h3" else "h2"
+    sid = f"trip-planning-links-{city_id}" if city_id else "trip-planning-links"
+    return (
+        f'<section class="trip-links" id="{e(sid)}"><{tag}>Trip planning links</{tag}>'
+        f'<p class="kicker">Book &amp; compare</p>'
+        f'<ul>{"".join(items)}</ul>{note}</section>'
+    )
 
 def faq_items():
     T = D["tournament"]; ko = {k["slot"]: k for k in D["knockout_schedule"]}
@@ -293,7 +472,7 @@ def build_extra():
     # KNOCKOUTS
     c = Cites()
     def rows(filter_fn):
-        return "".join(f'<tr><td><strong>{e(k["slot"])}</strong><br><span class="note">{e(k["pairing"])}</span></td><td>{e(k["day_local"])}<br>{e(k["kickoff_local"])} {e(k["tz_local"])}</td><td>{e(k["et"])}<br>{e(k["pt"])}</td><td>{e(k["venue"])}</td><td>{e(k["applies_to"]) or "—"}</td><td>{e(k["winner_to"]) or "—"}{c(k["sources"])}</td></tr>' for k in D["knockout_schedule"] if filter_fn(k))
+        return "".join(f'<tr><td><strong>{e(k["slot"])}</strong><br><span class="note">{e(k["pairing"])}</span></td><td>{e(k["day_local"])}<br>{e(k["kickoff_local"])} {e(k["tz_local"])}</td><td>{e(k["et"])}<br>{e(k["pt"])}</td><td>{e(k["venue"])}</td><td>{e(k["applies_to"]) or "-"}</td><td>{e(k["winner_to"]) or "-"}{c(k["sources"])}</td></tr>' for k in D["knockout_schedule"] if filter_fn(k))
     hdr = "<tr><th>Match</th><th>Local</th><th>ET / PT</th><th>Venue</th><th>Canada / USA?</th><th>Winner goes to</th></tr>"
     body = f"""<main><div class="wrap">
 <h1 class="page">If Canada or the USA advance: knockout travel planner</h1>
@@ -313,8 +492,9 @@ def build_extra():
 <li><strong>USA as a best third:</strong> R16 (2) Brisbane, R16 (4) Perth, R16 (5) Sydney or R16 (6) Melbourne, depending on which other thirds qualify.{c(["schedule","format"])}</li>
 </ul>
 <p>Flexible flights and refundable rooms matter here: the venue for a knockout match is only known about a week ahead. Knockout ticket + hotel packages from the official travel agent are on the <a href="tickets.html">tickets page</a>.</p>
+{trip_planning_links()}
 {aff("hotels", "Search flexible-cancellation hotels")}
-<div class="callout">Get knockout scenarios by email as the pools play out: <a href="index.html#signup">join the weekly newsletter</a>.</div>
+<div class="callout">Get knockout scenarios by email as the pools play out: <a href="#newsletter">join the weekly newsletter</a>.</div>
 </div></main>"""
     page("knockouts.html", "If Canada or the USA advance: knockout schedule & travel", body, c, "Round of 16 to final: where Canada and the USA would play if they advance, with ET/PT times and travel tips.")
 
@@ -339,6 +519,7 @@ def build_extra():
 <ul class="facts"><li>Start from the cheapest ticket category and an official package only if the convenience is worth it to you.</li>
 <li>Canada's three pool cities (Brisbane, Adelaide, Townsville) and the USA's (Melbourne, Perth, Adelaide) are far apart. Pick one or two matches rather than all three if budget is tight.</li>
 <li>Buy tickets only from official channels: unofficial tickets are invalid and entry will be denied.{c(["ticket_faq"])}</li></ul>
+{trip_planning_links()}
 {aff("flights", "Compare flights to Australia")}
 {aff("hotels", "Compare hotels in host cities")}
 </div></main>"""
@@ -415,7 +596,8 @@ def build_extra():
 <h2>Official packages</h2>
 <ul>{"".join(f'<li>{e(p["match"])}: {e(p["dates"])}, {e(p["from_price"])} ({e(p["seller"])}){c(p["sources"])}</li>' for p in D["knockout_packages"] if p["city"] == "Sydney")}</ul>
 <p><strong>Plan:</strong> <a href="{e(S["ta_sydney"]["url"])}" rel="noopener" target="_blank">Tourism Australia Sydney guide</a>{c(["ta_sydney"])} · <a href="{e(S["ap_sydney"]["url"])}" rel="noopener" target="_blank">Sydney Airport</a>{c(["ap_sydney"])}</p>
-<p class="note">Where to stay, stadium transport and fan zones: <span class="tbd">TBD</span>.</p>
+{trip_planning_links("sydney")}
+<p class="note">Stadium transport and fan zones: <span class="tbd">TBD</span>.</p>
 {aff("tours", "Things to do in Sydney")}
 </div></main>"""
     page("sydney.html", "Sydney guide: knockout matches, stadiums & tips for Canada/USA fans", body, c, "Sydney knockout fixtures (Round of 16 to final) with ET/PT times, stadiums, weather and official packages for North American rugby fans.")
@@ -423,7 +605,7 @@ def build_extra():
     # FAQ with FAQPage schema
     c = Cites()
     items = faq_items()
-    qa = "".join(f'<section class="card" style="margin-bottom:12px"><h2 style="margin-top:0;font-size:1.1rem">{e(q)}</h2><p>{e(a)}{c(src) if src else ""}</p></section>' for q, a, src in items)
+    qa = "".join(f'<section class="card" ><h2 >{e(q)}</h2><p>{e(a)}{c(src) if src else ""}</p></section>' for q, a, src in items)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in items]}
     body = f"""<main><div class="wrap"><h1 class="page">FAQ: Canada &amp; USA fans going to Australia 2027</h1>{qa}</div></main>"""
     page("faq.html", "FAQ for US & Canadian fans: Australia 2027", body, c, "Answers for US and Canadian fans: fixtures, TV, tickets, visas (ETA), weather, phones and knockouts.", jsonld=ld)
