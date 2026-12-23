@@ -59,7 +59,7 @@ HOME_JSONLD = {
         },
     ],
 }
-ROBOTS_TXT = """# OpenAEO-compliant robots.txt — explicitly allows AI search, browsing, and grounding crawlers
+ROBOTS_TXT = """# OpenAEO-compliant robots.txt: explicitly allows AI search, browsing, and grounding crawlers
 User-agent: *
 Allow: /
 
@@ -434,7 +434,7 @@ def build():
 <li>Commissions never change which official sources we cite, and they don't affect fixture, ticket or entry information.</li>
 <li>We never earn money from ticket resale, and we never link to resale sites.</li>
 <li>Any sponsored newsletter placement is labelled "Sponsored".</li></ul>
-<p>Affiliate partners we may use in future include travel booking, eSIM, travel insurance and rugby gear retailers. When active, they'll be listed here: <span class="tbd">TBD</span>.</p>
+<p>{e(M["brand"])} is an independent fan guide. Our trip-planning links currently go directly to the standard pages of partner sites, such as GetYourGuide, Booking.com and Google Flights, without affiliate tracking while our partner accounts are pending, so we earn nothing from them today. If we activate affiliate links in future, we may earn a small commission at no extra cost to you, and we will label those links clearly.</p>
 <p>Questions: <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a>.</p>
 </div></main>"""
     page("affiliate-disclosure.html", "Affiliate disclosure", body, None)

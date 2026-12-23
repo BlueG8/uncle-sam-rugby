@@ -1,4 +1,4 @@
-# OpenAEO-compliant robots.txt — explicitly allows AI search, browsing, and grounding crawlers
+# OpenAEO-compliant robots.txt: explicitly allows AI search, browsing, and grounding crawlers
 User-agent: *
 Allow: /
 
