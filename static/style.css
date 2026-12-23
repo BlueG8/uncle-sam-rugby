@@ -1338,3 +1338,12 @@
   object-position: center 45%;
   display: block;
 }
+
+/* Descender fix for Lora display headings (no clipping of g / y) */
+.hero-headline-mask { overflow: hidden; padding-bottom: 0.24em; margin-bottom: -0.12em; }
+.hero-headline { line-height: 1.1; padding-bottom: 0.04em; }
+.chapter-title, .section-heading { line-height: 1.12; overflow: visible; padding-bottom: 0.04em; }
+.inner-main h1.page { line-height: 1.14; overflow: visible; padding-bottom: 0.04em; }
+@media (max-width: 767px) {
+  .hero-headline { line-height: 1.12; }
+}
