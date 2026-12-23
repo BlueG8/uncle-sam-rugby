@@ -1,11 +1,15 @@
 :root {
-      --paper: #f8f6ef;
-      --ink: #171a16;
-      --rule: #555555;
-      --muted: #999999;
-      --photo-hero-bg: #b6b8b0;
-      --photo-news-bg: #9fa6a0;
-      --footer-bg: #211e1b;
+      --paper: #f9f6ee;
+      --paper-warm: #f2ede0;
+      --ink: #161f1b;
+      --eucalyptus: #1e4d3e;
+      --ochre: #9c5230;
+      --rule: #5a574f;
+      --rule-soft: #cfc8b8;
+      --muted: #7a766c;
+      --photo-hero-bg: #8fb4c9;
+      --photo-news-bg: #8d9791;
+      --footer-bg: #18211d;
       --margin: 24px;
       --serif: 'Instrument Serif', Georgia, serif;
       --sans: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -106,7 +110,7 @@
       bottom: 2px;
       width: 100%;
       height: 1px;
-      background-color: var(--ink);
+      background-color: var(--eucalyptus);
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 180ms ease-out;
@@ -181,7 +185,7 @@
       }
     }
 
-    /* Full-bleed Hero Stadium Photo */
+    /* Full-bleed Hero Harbour Photo */
     .hero-photo-wrap {
       margin-top: 59px;
       width: 100%;
@@ -264,7 +268,8 @@
       font-size: 12px;
       font-weight: 700;
       line-height: 1;
-      color: var(--ink);
+      color: var(--ochre);
+      letter-spacing: 0.04em;
     }
 
     .chapter-title {
@@ -317,7 +322,7 @@
       font-size: 12px;
       font-weight: 700;
       line-height: 1.4;
-      color: var(--ink);
+      color: var(--eucalyptus);
       padding-top: 2px;
     }
 
@@ -555,16 +560,16 @@
       font-size: 11px;
       font-weight: 400;
       line-height: 1.2;
-      color: var(--ink);
+      color: var(--eucalyptus);
       transition: background-color 120ms ease-out;
     }
 
     .card-link:hover {
-      background-color: rgba(23, 26, 22, 0.04);
+      background-color: var(--paper-warm);
     }
 
     .card-link:active {
-      background-color: #ece9df;
+      background-color: #e8e2d2;
     }
 
     .card-link .icon-arrow-ne {
@@ -615,7 +620,7 @@
     .newsletter-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(23, 26, 22, 0.12) 0%, rgba(23, 26, 22, 0.62) 100%);
+      background: linear-gradient(180deg, rgba(22, 31, 27, 0.14) 0%, rgba(22, 31, 27, 0.66) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -654,7 +659,7 @@
 
     .email-input {
       width: 100%;
-      background-color: rgba(248, 246, 239, 0.15);
+      background-color: rgba(249, 246, 238, 0.16);
       border: none;
       padding: 20px 24px;
       font-family: var(--sans);
@@ -689,7 +694,7 @@
     }
 
     .subscribe-btn {
-      background-color: var(--ink);
+      background-color: var(--eucalyptus);
       color: var(--paper);
       border: none;
       padding: 20px 24px;
@@ -706,11 +711,11 @@
     }
 
     .subscribe-btn:hover {
-      background-color: #242922;
+      background-color: #163b2f;
     }
 
     .subscribe-btn:active {
-      background-color: #323830;
+      background-color: #112e24;
     }
 
     .subscribe-btn .icon-arrow-r {
@@ -802,7 +807,7 @@
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 400;
@@ -966,6 +971,7 @@
         transform: none !important;
       }
     }
+
 /* ==========================================================================
    Inner pages & guides — extended strictly from Juice design system tokens
    ========================================================================== */
@@ -1316,4 +1322,19 @@
   .inner-main .trip-links ul {
     grid-template-columns: 1fr;
   }
+}
+
+.city-hero-photo {
+  margin: 0 0 44px;
+  overflow: hidden;
+  background-color: var(--photo-hero-bg);
+}
+
+.city-hero-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8.2;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
 }
