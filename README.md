@@ -9,7 +9,7 @@ Independent fan site. Do not use tournament trademarks or logos in the brand.
 ```
 data/site.json   All facts (fixtures, ticket phases, packages, flights, cities, entry, sources). Edit this, or have a script update it.
 build.py         Zero-dependency Python 3 builder. Turns data/site.json into HTML in dist/
-static/          style.css, _headers (Cloudflare Pages headers), robots.txt. Copied into dist/
+static/          style.css, _headers (Cloudflare Pages headers), robots.txt, llms.txt, IndexNow key files. Copied into dist/
 dist/            Generated output (don't edit by hand)
 ```
 Every fact in `site.json` has a `sources` list of keys into `sources`. Pages render these as numbered citations. If you add an item with an empty `sources` list, it shows as **TBD**. Put the literal word `TBD` in any text you haven't verified.
