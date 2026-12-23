@@ -36,6 +36,71 @@ GUIDES = [
 ]
 SITE_URL = os.environ.get("SITE_URL", M.get("site_url_default", "https://unclesamrugby.com")).rstrip("/")
 PAGES = []
+HOME_JSONLD = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://unclesamrugby.com/#organization",
+            "name": "Uncle Sam Rugby",
+            "url": "https://unclesamrugby.com/",
+            "email": "hello@unclesamrugby.com",
+            "description": "Independent fan trip-planning guide and weekly newsletter for USA and Canadian rugby supporters travelling to Australia for the 2027 men's international rugby tournament.",
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://unclesamrugby.com/#website",
+            "url": "https://unclesamrugby.com/",
+            "name": "Uncle Sam Rugby",
+            "description": "2027 Australia fan trip-planning guide for USA and Canadian rugby supporters.",
+            "publisher": {
+                "@id": "https://unclesamrugby.com/#organization"
+            },
+        },
+    ],
+}
+ROBOTS_TXT = """# OpenAEO-compliant robots.txt — explicitly allows AI search, browsing, and grounding crawlers
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: {sitemap}
+"""
 
 JUICE_FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +243,8 @@ PB_FLYWHEEL = '\n<!-- PB-FLYWHEEL START -->\n<section class="pb-flywheel pb-flyw
 def page(fname, title, body, cites, desc="", jsonld=None, sitemap=True, is_home=False):
     if sitemap: PAGES.append(fname)
     url = SITE_URL + "/" + ("" if fname == "index.html" else fname)
-    ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
+    ld_json = json.dumps(jsonld).replace("</", "<\\/") if jsonld else ""
+    ld = f'<script type="application/ld+json">{ld_json}</script>' if jsonld else ""
     page_title = "Uncle Sam Rugby | 2027 Australia Fan Trip-Planning Guide" if is_home else f"{e(title)} | {e(M['brand'])}"
     if is_home:
         main_html = body
@@ -249,6 +315,7 @@ def build():
         JUICE_HOME_MAIN,
         None,
         "An independent fan trip-planning guide and weekly newsletter for USA and Canadian rugby supporters travelling to Australia for the 2027 men's international rugby tournament.",
+        jsonld=HOME_JSONLD,
         is_home=True,
     )
 
@@ -623,7 +690,7 @@ def build_extra():
     (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#14213d"/><ellipse cx="32" cy="32" rx="22" ry="13" transform="rotate(-35 32 32)" fill="#d62828"/><path d="M22 42 42 22M27 33l4 4M31 29l4 4M35 25l4 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>')
     urls = "".join(f"<url><loc>{e(SITE_URL + '/' + ('' if f == 'index.html' else f))}</loc><lastmod>{M['last_verified']}</lastmod></url>" for f in PAGES)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    (OUT / "robots.txt").write_text(ROBOTS_TXT.format(sitemap=f"{SITE_URL}/sitemap.xml"))
     (OUT / ".nojekyll").write_text("")
     # GitHub Pages custom domain (host only, no scheme).
     (OUT / "CNAME").write_text((M.get("domain") or "unclesamrugby.com") + "\n")
