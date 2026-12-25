@@ -448,7 +448,7 @@ def build():
 <h2>What we collect</h2>
 <ul><li><strong>Newsletter:</strong> if you sign up, your email address is stored by our email provider, Kit (kit.com), and used only to send the {e(M["brand"])} newsletter. You can unsubscribe with one click from any email.</li>
 <li><strong>Hosting:</strong> the site is served by {e(M.get("host","a static web host"))}. The host may process standard request data (such as IP address) for security and delivery.</li>
-<li><strong>Analytics:</strong> none at launch. If we add privacy-friendly analytics later, we'll update this page.</li>
+<li><strong>Analytics:</strong> anonymous, cookieless outbound click counting only (no cookies, no personal data, and no third-party ad trackers).</li>
 <li><strong>Cookies:</strong> this site sets no cookies of its own. Affiliate partners' sites may set cookies after you click through to them.</li></ul>
 <h2>What we don't do</h2><ul><li>We don't sell or rent your email address.</li></ul>
 <h2>Your rights</h2><p>Canadian (PIPEDA) and US readers can ask to access or delete their data. Contact: <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a>.</p>
