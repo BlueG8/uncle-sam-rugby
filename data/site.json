@@ -1196,27 +1196,27 @@
       "cities": {
         "sydney": {
           "label": "Sydney tours and day trips",
-          "url": "https://www.getyourguide.com/sydney-l200/"
+          "url": "https://www.getyourguide.com/sydney-l200/?partner_id=UDJQAYD&cmp=unclesamrugby"
         },
         "melbourne": {
           "label": "Melbourne tours and day trips",
-          "url": "https://www.getyourguide.com/melbourne-l202/"
+          "url": "https://www.getyourguide.com/melbourne-l202/?partner_id=UDJQAYD&cmp=unclesamrugby"
         },
         "brisbane": {
           "label": "Brisbane tours and day trips",
-          "url": "https://www.getyourguide.com/brisbane-l300/"
+          "url": "https://www.getyourguide.com/brisbane-l300/?partner_id=UDJQAYD&cmp=unclesamrugby"
         },
         "perth": {
           "label": "Perth tours and day trips",
-          "url": "https://www.getyourguide.com/perth-l385/"
+          "url": "https://www.getyourguide.com/perth-l385/?partner_id=UDJQAYD&cmp=unclesamrugby"
         },
         "adelaide": {
           "label": "Adelaide tours and day trips",
-          "url": "https://www.getyourguide.com/adelaide-l203/"
+          "url": "https://www.getyourguide.com/adelaide-l203/?partner_id=UDJQAYD&cmp=unclesamrugby"
         },
         "townsville": {
           "label": "Townsville tours and day trips",
-          "url": "https://www.getyourguide.com/townsville-l32124/"
+          "url": "https://www.getyourguide.com/townsville-l32124/?partner_id=UDJQAYD&cmp=unclesamrugby"
         }
       }
     },
