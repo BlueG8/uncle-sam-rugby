@@ -316,7 +316,7 @@ def build():
         "2027 Australia Fan Trip-Planning Guide",
         JUICE_HOME_MAIN,
         None,
-        "An independent fan trip-planning guide and weekly newsletter for USA and Canadian rugby supporters travelling to Australia for the 2027 men's international rugby tournament.",
+        "Independent fan trip-planning guide and weekly newsletter for USA and Canadian rugby fans heading to Australia, October 1 to November 13, 2027.",
         jsonld=HOME_JSONLD,
         is_home=True,
     )
