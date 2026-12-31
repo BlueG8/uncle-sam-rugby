@@ -230,6 +230,7 @@ def render_footer(is_home=False):
     <div class="footer-bottom">
       <p class="footer-copy">&copy; 2026 Uncle Sam Rugby. Uncle Sam Rugby is an independent fan guide not affiliated with tournament organisers, World Rugby, Rugby Australia, USA Rugby or Rugby Canada. All trademarks belong to their respective owners.</p>
       <div class="footer-links">
+        <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
         <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
       </div>
@@ -444,7 +445,7 @@ def build():
     # PRIVACY
     body = f"""<main><div class="wrap">
 <h1 class="page">Privacy</h1>
-<p>Last updated {e(M["last_verified"])}. This is a plain-language summary for a draft site; have it reviewed before launch.</p>
+<p>Last updated {e(M["last_verified"])}. This is the privacy policy for Uncle Sam Rugby, written in plain language.</p>
 <h2>What we collect</h2>
 <ul><li><strong>Newsletter:</strong> if you sign up, your email address is stored by our email provider, Kit (kit.com), and used only to send the {e(M["brand"])} newsletter. You can unsubscribe with one click from any email.</li>
 <li><strong>Hosting:</strong> the site is served by {e(M.get("host","a static web host"))}. The host may process standard request data (such as IP address) for security and delivery.</li>
@@ -454,6 +455,27 @@ def build():
 <h2>Your rights</h2><p>Canadian (PIPEDA) and US readers can ask to access or delete their data. Contact: <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a>.</p>
 </div></main>"""
     page("privacy.html", "Privacy", body, None)
+
+    # ABOUT
+    body = """<main><div class="wrap">
+<h1 class="page">About Uncle Sam Rugby</h1>
+<p>G'day, and welcome! Uncle Sam Rugby is an independent fan guide and weekly newsletter for USA and Canadian rugby fans traveling to the 2027 men's tournament in Australia (October 1 to November 13, 2027). We help you plan your own trip, from following your team's matches to deciding what to do between games.</p>
+<h2>A fan guide, not a tour operator</h2>
+<p>We're not a tour operator or a travel agent, and we don't sell trips or tickets. We never take payments or bookings. You make any bookings and payments directly with the providers you choose.</p>
+<p>Uncle Sam Rugby is not affiliated with World Rugby, the tournament organizers, or the Uncle Sam sportswear brand (unclesam.de).</p>
+<h2>Tickets</h2>
+<p>Buy your tickets only through official channels. We link exclusively to official channels, which are listed on our <a href="tickets.html">Tickets</a> page.</p>
+<h2>How we check our facts</h2>
+<p>We check match, ticket, and travel information against sources such as the tournament's official websites, national rugby unions, airlines, and government agencies, and we cite our sources on our guides. If a detail hasn't been announced or we haven't been able to confirm it, we mark it on the page instead of guessing, often with "TBD" or a note that it isn't verified yet. Details can change, so double-check with the official source before you book or travel. Spotted something wrong? Email us so we can review it.</p>
+<h2>Affiliate links</h2>
+<p>Our GetYourGuide links are affiliate links. If you click one and make a booking, we may earn a commission at no extra cost to you. Our Booking.com and Google Flights links are plain links without affiliate tracking, and we earn nothing from them. Commissions don't affect the sources we cite or the match, ticket, and travel information we publish. Read our <a href="affiliate-disclosure.html">Affiliate Disclosure</a> for details.</p>
+<h2>Privacy</h2>
+<p>Our analytics are anonymous, cookieless outbound click counting only: no cookies, no personal data, and no third-party ad trackers. Our <a href="privacy.html">Privacy</a> page also explains what happens when you sign up for the newsletter.</p>
+<h2>Contact us</h2>
+<p>Got a question, a correction, or a tip for fellow fans? We'd love to hear from you at <a href="mailto:hello@unclesamrugby.com">hello@unclesamrugby.com</a>. We hope you have a great trip!</p>
+</div></main>"""
+    about_ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'Organization', '@id': 'https://unclesamrugby.com/#organization', 'name': 'Uncle Sam Rugby', 'url': 'https://unclesamrugby.com/', 'email': 'hello@unclesamrugby.com', 'description': "Independent fan trip-planning guide and weekly newsletter for USA and Canadian rugby fans traveling to the 2027 men's tournament in Australia.", 'disambiguatingDescription': 'Uncle Sam Rugby is an independent fan guide. It is not a tour operator or travel agent and is not affiliated with World Rugby, the tournament organizers, or the Uncle Sam sportswear brand (unclesam.de).', 'sameAs': ['https://x.com/UncleSamRugby']}, {'@type': 'WebSite', '@id': 'https://unclesamrugby.com/#website', 'url': 'https://unclesamrugby.com/', 'name': 'Uncle Sam Rugby', 'publisher': {'@id': 'https://unclesamrugby.com/#organization'}}]}
+    page("about.html", "About", body, None, "Uncle Sam Rugby is an independent fan trip-planning guide for USA and Canadian fans traveling to Australia for the 2027 men's tournament.", jsonld=about_ld)
 
     build_extra()
     print("Built", len(list(OUT.glob("*.html"))), "pages into", OUT)
