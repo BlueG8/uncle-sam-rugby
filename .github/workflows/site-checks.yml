@@ -1,0 +1,49 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Nightly around 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site
+        run: |
+          SITE_URL=https://unclesamrugby.com python3 build.py
+          test -d dist
+          test -f dist/index.html
+          html_count=$(find dist -maxdepth 1 -name '*.html' | wc -l)
+          echo "Built ${html_count} HTML pages into dist/"
+          test "$html_count" -ge 1
+
+      - name: Verify built site
+        env:
+          # External HTTP checks run on the nightly schedule and manual dispatch only.
+          CHECK_EXTERNAL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+        run: python3 verify.py --dist dist --site-json data/site.json --report check-report.md
+
+      - name: Upload check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check-report
+          path: check-report.md
+          if-no-files-found: warn
